@@ -8,9 +8,10 @@
 // --rounds is how many times Frankenstein may build (default 2). --rounds 0 is a rehearsal: lane, before pictures,
 //   check and after pictures, with no kiro-cli call, to see that the scripts and the project work.
 // --open lets the Ferryman open a pull request; without it the Ferryman only writes the preview (pr.md, pr.html).
-// --agents crew (default) uses the agents Kiro Crew installed from this app: haunted-crew--frankenstein, ...
+// Both modes call the agents by their names in agents/*.json: haunted-frankenstein, haunted-grim-reaper, ...
+//   --agents crew (default) uses the copies Kiro Crew installed from this app.
 //   --agents local copies this app's agents/*.json to <project>/.kiro/agents/haunted-<name>.json (kept out of git
-//   through .git/info/exclude) and uses those: haunted-frankenstein, ...
+//   through .git/info/exclude) and uses those, so a project copy wins over the global one with the same name.
 // kiro-cli is $KIRO_CLI, else kiro-cli on PATH, else ~/.local/bin/kiro-cli. One agent call may take 25 minutes at most.
 // Every step is appended to .crew/evidence/<lane>/line.log with its time, command and exit code. The agents' own
 // output is kept in frankenstein-<round>.log and reaper-<round>.log next to it.
@@ -27,7 +28,7 @@ const USAGE = `usage: node .crew/bin/line.mjs <brief> [--rounds 2] [--model <id>
   --rounds N  how many times Frankenstein may build, default 2. 0 is a rehearsal with no agents.
   --model ID  the model both agents use (kiro-cli --model)
   --open      let the Ferryman open a pull request (default: preview files only)
-  --agents    crew: the agents Kiro Crew installed (default). local: copies of this app's agents in <project>/.kiro/agents/`
+  --agents    crew: the agents Kiro Crew installed (default, named haunted-<name>). local: copies of this app's agents in <project>/.kiro/agents/, same names`
 
 const AGENT_TIMEOUT_MS = 25 * 60 * 1000
 const args = process.argv.slice(2)
@@ -61,7 +62,6 @@ mkdirSync(evidence, { recursive: true })
 const logFile = join(evidence, 'line.log')
 const say = (text) => console.log(`line: ${text}`)
 
-const prefix = agentsMode === 'local' ? 'haunted-' : 'haunted-crew--'
 if (agentsMode === 'local' && rounds > 0) copyLocalAgents()
 
 const script = (file, ...argv) => {
@@ -147,7 +147,7 @@ function stop(reason) {
 // kiro-cli chat, one prompt, no questions asked back. The agent's write scope comes from its permissions.rules.
 function agent(who, logName, prompt) {
   const cli = findKiroCli()
-  const argv = ['chat', '--no-interactive', '--trust-all-tools', '--agent', `${prefix}${who}`, ...(model ? ['--model', model] : []), prompt]
+  const argv = ['chat', '--no-interactive', '--trust-all-tools', '--agent', `haunted-${who}`, ...(model ? ['--model', model] : []), prompt]
   const shown = ['kiro-cli', ...argv.slice(0, -1), JSON.stringify(prompt.length > 70 ? `${prompt.slice(0, 70)}...` : prompt)]
   say(`${who}, ${logName.replace('.log', '')}`)
   return run(shown, cli, argv, { output: join(evidence, logName), timeout: AGENT_TIMEOUT_MS })
@@ -177,7 +177,7 @@ function readJson(file) {
   }
 }
 
-// Local agents are this app's agents/*.json under new names, written where kiro-cli looks for a project's agents.
+// Local agents keep the names in agents/*.json (haunted-<name>), so a project copy replaces the Crew-installed one.
 function copyLocalAgents() {
   const source = join(import.meta.dirname, '..', 'agents')
   if (!existsSync(source)) fail(`${source} not found, so there are no agents to copy. Run: node <this app>/bin/haunt.mjs init --project ${main}`)
@@ -185,7 +185,7 @@ function copyLocalAgents() {
   mkdirSync(target, { recursive: true })
   for (const file of readdirSync(source).filter((f) => f.endsWith('.json'))) {
     const definition = JSON.parse(readFileSync(join(source, file), 'utf8'))
-    const local = `haunted-${definition.name ?? file.slice(0, -5)}`
+    const local = definition.name ?? `haunted-${file.slice(0, -5)}`
     writeFileSync(join(target, `${local}.json`), JSON.stringify({ ...definition, name: local }, null, 2) + '\n')
   }
   const exclude = git(main, 'rev-parse', '--path-format=absolute', '--git-path', 'info/exclude')

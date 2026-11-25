@@ -6,7 +6,7 @@
 //   node schedule.mjs --remove        remove this project's jobs (found by their managed-by key), and nothing else
 // Jobs, every one keyed haunted-crew:<project folder name>:<job>:
 //   ferryman  every 2 h   command  ferryman.mjs --open        opens pull requests for passed lanes (no credits)
-//   reaper    every 2 h   agent    haunted-crew--grim-reaper   reviews up to three built lanes
+//   reaper    every 2 h   agent    haunted-grim-reaper   reviews up to three built lanes
 //   line      every 6 h   command  line.mjs --next             runs the line on the first ready brief
 //   zombie    daily 9:15  command  zombie.mjs                  walks the live site on a phone (no credits)
 // Crew refuses --project-path on a command job, so the command jobs find the project from the script's own path.
@@ -37,7 +37,7 @@ const jobs = [
   },
   {
     job: 'reaper',
-    flags: ['--every', '7200', '--agent', 'haunted-crew--grim-reaper', '--approval-mode', 'auto', '--project-path', main],
+    flags: ['--every', '7200', '--agent', 'haunted-grim-reaper', '--approval-mode', 'auto', '--project-path', main],
     message: 'Review up to three lanes whose status is `built` per `node .crew/bin/haunt.mjs status`. Write only review.md for each.',
   },
   {

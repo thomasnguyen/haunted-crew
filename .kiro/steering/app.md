@@ -90,7 +90,7 @@ device scale 2.
 - `line.mjs <brief-name> [--rounds 2] [--model <id>] [--open]`: the whole line for one brief, headless, with
   kiro-cli: make the lane, shots `--only before`, Frankenstein, check, shots, Grim Reaper, and on FAIL back to
   Frankenstein with review.md (up to `--rounds` builds), then the Ferryman (`--dry` unless `--open`). Agent names
-  default to the Crew-installed ones (`haunted-crew--frankenstein`, ...), `--agents local` uses
+  default to the Crew-installed ones (`haunted-frankenstein`, ...), `--agents local` uses
   `<project>/.kiro/agents/`. Appends every step with its time and exit code to `.crew/evidence/<lane>/line.log`.
 - `ferryman.mjs [<lane>] [--open] [--dry]`: lanes that passed and have no PR. Default and `--dry` write `pr.md` and
   `pr.html` (body: the brief's title and Done-when lines, the review, the compare pictures). `--open`: push the
