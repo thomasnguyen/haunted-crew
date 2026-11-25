@@ -1,0 +1,101 @@
+:root {
+  --cream: #fff6e8;
+  --paper: #fffdf8;
+  --ink: #3b2416;
+  --muted: #6e5546;
+  --accent: #b5532a;
+  --accent-dark: #8c3d1c;
+  --crust: #e9c9a0;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 1rem/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6rem; }
+p { margin: 0 0 0.8rem; }
+a { color: inherit; }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.9rem clamp(1rem, 5vw, 3rem);
+  background: var(--paper);
+  border-bottom: 2px solid var(--crust);
+}
+
+.brand {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--accent-dark);
+}
+
+.nav { display: flex; gap: 1.25rem; }
+.nav a { text-decoration: none; padding: 0.35rem 0; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+.nav a:hover { text-decoration: underline; }
+
+main { max-width: 64rem; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
+
+.hero { padding: clamp(2.5rem, 8vw, 5.5rem) 0 clamp(2rem, 6vw, 4rem); max-width: 40rem; }
+.hero h1 { font-size: clamp(2rem, 7vw, 3.4rem); }
+.hero p { font-size: 1.15rem; color: var(--muted); margin-bottom: 1.5rem; }
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: 700 1rem system-ui, sans-serif;
+  text-decoration: none;
+}
+.button:hover { background: var(--accent-dark); }
+.button:focus-visible, .nav a:focus-visible, .brand:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.products { padding-bottom: 3.5rem; }
+.products h2 { font-size: 1.6rem; margin-bottom: 1.2rem; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--crust);
+  border-radius: var(--radius);
+  padding: 1rem 1rem 0.4rem;
+}
+.card h3 { font-size: 1.2rem; }
+.card p { color: var(--muted); }
+.price { font: 700 1.1rem system-ui, sans-serif; color: var(--accent-dark) !important; }
+
+.card-art { height: 8rem; border-radius: 10px; margin-bottom: 0.9rem; }
+.art-rye { background: radial-gradient(ellipse at 50% 60%, #7a4a2a 0 55%, #4e2e18 56% 100%); }
+.art-bun { background: radial-gradient(circle at 50% 50%, #f2b46a 0 30%, #d98a3d 31% 55%, #f6d9a8 56% 100%); }
+.art-tart { background: radial-gradient(circle at 50% 50%, #a9c77a 0 45%, #d6a15e 46% 62%, #f6d9a8 63% 100%); }
+
+.site-footer {
+  padding: 2rem clamp(1rem, 5vw, 3rem);
+  background: var(--ink);
+  color: var(--cream);
+  text-align: center;
+}
+.site-footer p { margin-bottom: 0.3rem; }
+.site-footer .small { font-size: 0.85rem; opacity: 0.8; }
