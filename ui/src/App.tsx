@@ -1,6 +1,6 @@
 import { useAppApi, useAppInfo } from '@kirocrew/app-sdk'
 import { Badge, Btn, Card, CardTitle, EmptyState, ErrorNotice, Modal, PageHeader, Skeleton, StatCard } from '@kirocrew/app-sdk/ui'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 
 const BASE = '/api/apps/haunted-crew'
 const REFRESH_MS = 30_000
@@ -43,6 +43,22 @@ function useStableApi() {
   return ref
 }
 
+// Side-by-side layout needs the card's own width, not the window's: the host sidebar changes how much room a card gets.
+const WIDE_CARD_PX = 1000
+
+function useWide(): [RefObject<HTMLDivElement>, boolean] {
+  const ref = useRef<HTMLDivElement>(null)
+  const [wide, setWide] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(([entry]) => setWide(entry.contentRect.width > WIDE_CARD_PX))
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  return [ref, wide]
+}
+
 function Picture({ project, file, label, onOpen }: { project: string; file: string; label: string; onOpen: (o: Opened) => void }) {
   const api = useStableApi()
   const [url, setUrl] = useState<string | null>(null)
@@ -76,12 +92,19 @@ function Picture({ project, file, label, onOpen }: { project: string; file: stri
       onClick={() => onOpen({ url, title: label })}
       aria-label={`Open the ${label} comparison full size`}
     >
-      <img src={url} alt={`Before and after, ${label}`} className="block w-full h-auto rounded-sm" />
+      <img
+        src={url}
+        alt={`Before and after, ${label}`}
+        className="block mx-auto rounded-sm"
+        style={{ maxWidth: '100%', maxHeight: 360, objectFit: 'contain' }}
+      />
     </button>
   )
 }
 
 function LaneCard({ project, lane, onOpen }: { project: string; lane: Lane; onOpen: (o: Opened) => void }) {
+  const [bodyRef, wide] = useWide()
+  const hasBoth = lane.acceptance.length > 0 && lane.compares.length > 0
   return (
     <Card className="mb-3.5">
       <div className="flex items-start justify-between gap-3 flex-wrap">
@@ -92,27 +115,36 @@ function LaneCard({ project, lane, onOpen }: { project: string; lane: Lane; onOp
         <Badge variant={statusVariant(lane.status)}>{lane.status}</Badge>
       </div>
 
-      {lane.acceptance.length > 0 && (
-        <ul className="list-none p-0 mt-3 mb-0 flex flex-col gap-1.5">
-          {lane.acceptance.map((a) => (
-            <li key={a.line} className="flex items-start gap-2 text-sm">
-              <Badge variant={verdictVariant(a.verdict)}>{a.verdict ?? 'not yet'}</Badge>
-              <span className="min-w-0">{a.line}</span>
-            </li>
-          ))}
-        </ul>
-      )}
+      <div
+        ref={bodyRef}
+        className="mt-3"
+        style={wide && hasBoth ? { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.4fr)', gap: 24, alignItems: 'start' } : undefined}
+      >
+        {lane.acceptance.length > 0 && (
+          <ul className="list-none p-0 m-0 flex flex-col gap-1.5">
+            {lane.acceptance.map((a) => (
+              <li key={a.line} className="flex items-start gap-2 text-sm">
+                <Badge variant={verdictVariant(a.verdict)}>{a.verdict ?? 'not yet'}</Badge>
+                <span className="min-w-0">{a.line}</span>
+              </li>
+            ))}
+          </ul>
+        )}
 
-      {lane.compares.length > 0 && (
-        <div className="grid gap-3 mt-3 grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
-          {lane.compares.map((file) => (
-            <div key={`${file}:${lane.updated ?? 0}`}>
-              <div className="text-xs text-muted mb-1">{pageName(file)}</div>
-              <Picture project={project} file={file} label={`${lane.name}, ${pageName(file)}`} onOpen={onOpen} />
-            </div>
-          ))}
-        </div>
-      )}
+        {lane.compares.length > 0 && (
+          <div
+            className={wide && hasBoth ? '' : lane.acceptance.length > 0 ? 'mt-3' : ''}
+            style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}
+          >
+            {lane.compares.map((file) => (
+              <div key={`${file}:${lane.updated ?? 0}`} className="min-w-0">
+                <Picture project={project} file={file} label={`${lane.name}, ${pageName(file)}`} onOpen={onOpen} />
+                <div className="text-xs text-muted mt-1 text-center">{pageName(file)}</div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
 
       {lane.pr && (
         <div className="mt-3 text-sm">

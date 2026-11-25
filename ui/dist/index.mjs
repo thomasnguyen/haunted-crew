@@ -1,125 +1,161 @@
-import { jsxs as l, Fragment as A, jsx as e } from "react/jsx-runtime";
-import { useAppInfo as U, useAppApi as E } from "@kirocrew/app-sdk";
-import { PageHeader as L, Btn as P, StatCard as g, ErrorNotice as w, Skeleton as R, Modal as F, Card as I, CardTitle as B, Badge as N, EmptyState as O } from "@kirocrew/app-sdk/ui";
-import { useState as m, useCallback as j, useEffect as v, useRef as H } from "react";
-const k = "/api/apps/haunted-crew", M = 3e4, T = (r, t) => `${k}/picture?project=${encodeURIComponent(r)}&file=${encodeURIComponent(t)}`, y = (r) => (r.split("/").pop() ?? r).replace(/^compare-/, "").replace(/\.png$/, ""), q = (r) => /^https?:\/\//i.test(r), V = (r) => r === "passed" ? "ok" : r === "failed" ? "err" : "muted", W = (r) => r === "PASS" ? "ok" : r === "FAIL" ? "err" : "muted", _ = (r) => r.flatMap((t) => t.lanes ?? []);
-function C() {
-  const r = E(), t = H(r);
-  return t.current = r, t;
+import { jsxs as l, Fragment as E, jsx as t } from "react/jsx-runtime";
+import { useAppInfo as P, useAppApi as U } from "@kirocrew/app-sdk";
+import { PageHeader as I, Btn as L, StatCard as g, ErrorNotice as w, Skeleton as R, Modal as F, Card as O, CardTitle as B, Badge as N, EmptyState as W } from "@kirocrew/app-sdk/ui";
+import { useState as u, useCallback as j, useEffect as v, useRef as C } from "react";
+const k = "/api/apps/haunted-crew", H = 3e4, T = (r, e) => `${k}/picture?project=${encodeURIComponent(r)}&file=${encodeURIComponent(e)}`, y = (r) => (r.split("/").pop() ?? r).replace(/^compare-/, "").replace(/\.png$/, ""), _ = (r) => /^https?:\/\//i.test(r), z = (r) => r === "passed" ? "ok" : r === "failed" ? "err" : "muted", M = (r) => r === "PASS" ? "ok" : r === "FAIL" ? "err" : "muted", q = (r) => r.flatMap((e) => e.lanes ?? []);
+function S() {
+  const r = U(), e = C(r);
+  return e.current = r, e;
 }
-function z({ project: r, file: t, label: i, onOpen: a }) {
-  const h = C(), [o, f] = m(null), [b, p] = m(!1);
+const D = 1e3;
+function V() {
+  const r = C(null), [e, o] = u(!1);
   return v(() => {
-    let n = null, d = !1;
-    return p(!1), h.current.raw(T(r, t)).then((c) => c.blob()).then((c) => {
-      d || (n = URL.createObjectURL(c), f(n));
-    }).catch(() => !d && p(!0)), () => {
-      d = !0, n && URL.revokeObjectURL(n);
+    const n = r.current;
+    if (!n || typeof ResizeObserver > "u") return;
+    const d = new ResizeObserver(([i]) => o(i.contentRect.width > D));
+    return d.observe(n), () => d.disconnect();
+  }, []), [r, e];
+}
+function X({ project: r, file: e, label: o, onOpen: n }) {
+  const d = S(), [i, a] = u(null), [b, f] = u(!1);
+  return v(() => {
+    let c = null, p = !1;
+    return f(!1), d.current.raw(T(r, e)).then((m) => m.blob()).then((m) => {
+      p || (c = URL.createObjectURL(m), a(c));
+    }).catch(() => !p && f(!0)), () => {
+      p = !0, c && URL.revokeObjectURL(c);
     };
-  }, [h, r, t]), b ? /* @__PURE__ */ l("div", { className: "text-xs text-muted", children: [
+  }, [d, r, e]), b ? /* @__PURE__ */ l("div", { className: "text-xs text-muted", children: [
     "Picture for ",
-    i,
+    o,
     " could not be loaded."
-  ] }) : o ? /* @__PURE__ */ e(
+  ] }) : i ? /* @__PURE__ */ t(
     "button",
     {
       type: "button",
       className: "block w-full text-left bg-transparent border border-border rounded-md p-1 cursor-pointer",
-      onClick: () => a({ url: o, title: i }),
-      "aria-label": `Open the ${i} comparison full size`,
-      children: /* @__PURE__ */ e("img", { src: o, alt: `Before and after, ${i}`, className: "block w-full h-auto rounded-sm" })
+      onClick: () => n({ url: i, title: o }),
+      "aria-label": `Open the ${o} comparison full size`,
+      children: /* @__PURE__ */ t(
+        "img",
+        {
+          src: i,
+          alt: `Before and after, ${o}`,
+          className: "block mx-auto rounded-sm",
+          style: { maxWidth: "100%", maxHeight: 360, objectFit: "contain" }
+        }
+      )
     }
-  ) : /* @__PURE__ */ e(R, { rows: 3 });
+  ) : /* @__PURE__ */ t(R, { rows: 3 });
 }
-function D({ project: r, lane: t, onOpen: i }) {
-  return /* @__PURE__ */ l(I, { className: "mb-3.5", children: [
+function G({ project: r, lane: e, onOpen: o }) {
+  const [n, d] = V(), i = e.acceptance.length > 0 && e.compares.length > 0;
+  return /* @__PURE__ */ l(O, { className: "mb-3.5", children: [
     /* @__PURE__ */ l("div", { className: "flex items-start justify-between gap-3 flex-wrap", children: [
       /* @__PURE__ */ l("div", { className: "min-w-0", children: [
-        /* @__PURE__ */ e(B, { children: t.name }),
-        /* @__PURE__ */ e("div", { className: "text-sm text-muted", children: t.title })
+        /* @__PURE__ */ t(B, { children: e.name }),
+        /* @__PURE__ */ t("div", { className: "text-sm text-muted", children: e.title })
       ] }),
-      /* @__PURE__ */ e(N, { variant: V(t.status), children: t.status })
+      /* @__PURE__ */ t(N, { variant: z(e.status), children: e.status })
     ] }),
-    t.acceptance.length > 0 && /* @__PURE__ */ e("ul", { className: "list-none p-0 mt-3 mb-0 flex flex-col gap-1.5", children: t.acceptance.map((a) => /* @__PURE__ */ l("li", { className: "flex items-start gap-2 text-sm", children: [
-      /* @__PURE__ */ e(N, { variant: W(a.verdict), children: a.verdict ?? "not yet" }),
-      /* @__PURE__ */ e("span", { className: "min-w-0", children: a.line })
-    ] }, a.line)) }),
-    t.compares.length > 0 && /* @__PURE__ */ e("div", { className: "grid gap-3 mt-3 grid-cols-[repeat(auto-fit,minmax(260px,1fr))]", children: t.compares.map((a) => /* @__PURE__ */ l("div", { children: [
-      /* @__PURE__ */ e("div", { className: "text-xs text-muted mb-1", children: y(a) }),
-      /* @__PURE__ */ e(z, { project: r, file: a, label: `${t.name}, ${y(a)}`, onOpen: i })
-    ] }, `${a}:${t.updated ?? 0}`)) }),
-    t.pr && /* @__PURE__ */ l("div", { className: "mt-3 text-sm", children: [
+    /* @__PURE__ */ l(
+      "div",
+      {
+        ref: n,
+        className: "mt-3",
+        style: d && i ? { display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.4fr)", gap: 24, alignItems: "start" } : void 0,
+        children: [
+          e.acceptance.length > 0 && /* @__PURE__ */ t("ul", { className: "list-none p-0 m-0 flex flex-col gap-1.5", children: e.acceptance.map((a) => /* @__PURE__ */ l("li", { className: "flex items-start gap-2 text-sm", children: [
+            /* @__PURE__ */ t(N, { variant: M(a.verdict), children: a.verdict ?? "not yet" }),
+            /* @__PURE__ */ t("span", { className: "min-w-0", children: a.line })
+          ] }, a.line)) }),
+          e.compares.length > 0 && /* @__PURE__ */ t(
+            "div",
+            {
+              className: d && i ? "" : e.acceptance.length > 0 ? "mt-3" : "",
+              style: { display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" },
+              children: e.compares.map((a) => /* @__PURE__ */ l("div", { className: "min-w-0", children: [
+                /* @__PURE__ */ t(X, { project: r, file: a, label: `${e.name}, ${y(a)}`, onOpen: o }),
+                /* @__PURE__ */ t("div", { className: "text-xs text-muted mt-1 text-center", children: y(a) })
+              ] }, `${a}:${e.updated ?? 0}`))
+            }
+          )
+        ]
+      }
+    ),
+    e.pr && /* @__PURE__ */ l("div", { className: "mt-3 text-sm", children: [
       "Pull request:",
       " ",
-      q(t.pr) ? /* @__PURE__ */ e("a", { href: t.pr, target: "_blank", rel: "noopener noreferrer", className: "text-accent underline", children: t.pr }) : t.pr
+      _(e.pr) ? /* @__PURE__ */ t("a", { href: e.pr, target: "_blank", rel: "noopener noreferrer", className: "text-accent underline", children: e.pr }) : e.pr
     ] })
   ] });
 }
-function G() {
-  return /* @__PURE__ */ e(
-    O,
+function J() {
+  return /* @__PURE__ */ t(
+    W,
     {
       icon: "👻",
       title: "No project is set up yet",
       subtitle: "Try the crew on the sample bakery site. Replace <app> with the folder this app was installed from.",
-      action: /* @__PURE__ */ e("pre", { className: "text-left text-xs bg-card border border-border rounded-md px-3 py-2 m-0 overflow-x-auto", children: `node <app>/bin/haunt.mjs demo /tmp/hollow-lane
+      action: /* @__PURE__ */ t("pre", { className: "text-left text-xs bg-card border border-border rounded-md px-3 py-2 m-0 overflow-x-auto", children: `node <app>/bin/haunt.mjs demo /tmp/hollow-lane
 cd /tmp/hollow-lane
 node .crew/bin/line.mjs evening-hours` })
     }
   );
 }
-function Y() {
-  const r = C(), t = U(), i = (t == null ? void 0 : t.active) !== !1, [a, h] = m(null), [o, f] = m(null), [b, p] = m(!1), [n, d] = m(null), c = j(async () => {
-    p(!0);
+function ee() {
+  const r = S(), e = P(), o = (e == null ? void 0 : e.active) !== !1, [n, d] = u(null), [i, a] = u(null), [b, f] = u(!1), [c, p] = u(null), m = j(async () => {
+    f(!0);
     try {
       const s = await r.current.get(`${k}/projects`);
-      h(Array.isArray(s == null ? void 0 : s.projects) ? s.projects : []), f(null);
+      d(Array.isArray(s == null ? void 0 : s.projects) ? s.projects : []), a(null);
     } catch (s) {
-      f(String((s == null ? void 0 : s.message) ?? s));
+      a(String((s == null ? void 0 : s.message) ?? s));
     } finally {
-      p(!1);
+      f(!1);
     }
   }, [r]);
   v(() => {
-    c();
-  }, [c]), v(() => {
-    if (!i) return;
-    const s = setInterval(c, M);
+    m();
+  }, [m]), v(() => {
+    if (!o) return;
+    const s = setInterval(m, H);
     return () => clearInterval(s);
-  }, [i, c]);
-  const S = a ? _(a) : [], x = (...s) => S.filter((u) => s.includes(u.status)).length;
-  return /* @__PURE__ */ l(A, { children: [
-    /* @__PURE__ */ e(
-      L,
+  }, [o, m]);
+  const $ = n ? q(n) : [], x = (...s) => $.filter((h) => s.includes(h.status)).length;
+  return /* @__PURE__ */ l(E, { children: [
+    /* @__PURE__ */ t(
+      I,
       {
         title: "The Haunted Crew",
         subtitle: "Every change goes down the line: brief, build in its own worktree, picture review, pull request. Nothing merges itself.",
-        actions: /* @__PURE__ */ e(P, { onClick: c, disabled: b, children: b ? "Refreshing…" : "Refresh" })
+        actions: /* @__PURE__ */ t(L, { onClick: m, disabled: b, children: b ? "Refreshing…" : "Refresh" })
       }
     ),
     /* @__PURE__ */ l("div", { className: "px-6 pb-8 overflow-y-auto flex-1 min-h-0", children: [
       /* @__PURE__ */ l("div", { className: "grid gap-3.5 grid-cols-[repeat(auto-fit,minmax(150px,1fr))] mb-6", children: [
-        /* @__PURE__ */ e(g, { label: "Lanes in review", value: a ? x("built") : "–" }),
-        /* @__PURE__ */ e(g, { label: "Passed", value: a ? x("passed", "pr-preview") : "–", accent: !0 }),
-        /* @__PURE__ */ e(g, { label: "Failed", value: a ? x("failed") : "–" }),
-        /* @__PURE__ */ e(g, { label: "PRs open", value: a ? x("pr") : "–" })
+        /* @__PURE__ */ t(g, { label: "Lanes in review", value: n ? x("built") : "–" }),
+        /* @__PURE__ */ t(g, { label: "Passed", value: n ? x("passed", "pr-preview") : "–", accent: !0 }),
+        /* @__PURE__ */ t(g, { label: "Failed", value: n ? x("failed") : "–" }),
+        /* @__PURE__ */ t(g, { label: "PRs open", value: n ? x("pr") : "–" })
       ] }),
-      o && /* @__PURE__ */ e(w, { message: o }),
-      !a && !o && /* @__PURE__ */ e(R, { rows: 4 }),
-      a && a.length === 0 && /* @__PURE__ */ e(G, {}),
-      a == null ? void 0 : a.map((s) => /* @__PURE__ */ l("section", { className: "mb-6", children: [
+      i && /* @__PURE__ */ t(w, { message: i }),
+      !n && !i && /* @__PURE__ */ t(R, { rows: 4 }),
+      n && n.length === 0 && /* @__PURE__ */ t(J, {}),
+      n == null ? void 0 : n.map((s) => /* @__PURE__ */ l("section", { className: "mb-6", children: [
         /* @__PURE__ */ l("div", { className: "flex items-baseline gap-2 mb-2", children: [
-          /* @__PURE__ */ e("h2", { className: "text-base font-semibold m-0", children: s.name }),
-          /* @__PURE__ */ e("span", { className: "text-xs text-muted truncate", children: s.path })
+          /* @__PURE__ */ t("h2", { className: "text-base font-semibold m-0", children: s.name }),
+          /* @__PURE__ */ t("span", { className: "text-xs text-muted truncate", children: s.path })
         ] }),
-        s.error && /* @__PURE__ */ e(w, { message: s.error }),
-        !s.error && (s.lanes ?? []).length === 0 && /* @__PURE__ */ e("div", { className: "text-sm text-muted", children: "No briefs and no lanes yet." }),
-        [...s.lanes ?? []].sort((u, $) => ($.updated ?? 0) - (u.updated ?? 0)).map((u) => /* @__PURE__ */ e(D, { project: s.path, lane: u, onOpen: d }, u.name))
+        s.error && /* @__PURE__ */ t(w, { message: s.error }),
+        !s.error && (s.lanes ?? []).length === 0 && /* @__PURE__ */ t("div", { className: "text-sm text-muted", children: "No briefs and no lanes yet." }),
+        [...s.lanes ?? []].sort((h, A) => (A.updated ?? 0) - (h.updated ?? 0)).map((h) => /* @__PURE__ */ t(G, { project: s.path, lane: h, onOpen: p }, h.name))
       ] }, s.path))
     ] }),
-    /* @__PURE__ */ e(F, { open: n !== null, onClose: () => d(null), title: (n == null ? void 0 : n.title) ?? "", maxWidth: 1400, children: n && /* @__PURE__ */ e("img", { src: n.url, alt: n.title, className: "block max-w-full h-auto mx-auto" }) })
+    /* @__PURE__ */ t(F, { open: c !== null, onClose: () => p(null), title: (c == null ? void 0 : c.title) ?? "", maxWidth: 1400, children: c && /* @__PURE__ */ t("img", { src: c.url, alt: c.title, className: "block max-w-full h-auto mx-auto" }) })
   ] });
 }
 export {
-  Y as default
+  ee as default
 };
