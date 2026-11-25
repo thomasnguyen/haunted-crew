@@ -1,0 +1,10 @@
+2026-11-25T08:47:45Z  planted mistake committed by hand in the lane (not by an agent), then check and shots
+2026-11-25T08:48:12.451Z  lane pickup-note exists, kept  exit 0  0.0s
+2026-11-25T08:48:12.452Z  resuming from a FAIL review  exit 0  0.0s
+2026-11-25T08:48:12.453Z  before pictures exist for every page, shots --only before skipped  exit 0  0.0s
+2026-11-25T08:48:12.453Z  kiro-cli chat --no-interactive --trust-all-tools --agent haunted-frankenstein "Build brief .crew/briefs/pickup-note.md in lane .crew/lanes/pickup-not..."  exit 0  20.4s
+2026-11-25T08:48:32.815Z  node .crew/bin/check.mjs pickup-note  exit 0  0.2s
+2026-11-25T08:48:33.030Z  node .crew/bin/shots.mjs pickup-note  exit 0  4.1s
+2026-11-25T08:48:37.135Z  git -C .crew/lanes/pickup-note diff main...HEAD > diff.patch, files.txt  exit 0  0.0s
+2026-11-25T08:48:37.157Z  kiro-cli chat --no-interactive --trust-all-tools --agent haunted-grim-reaper "Review lane pickup-note against .crew/briefs/pickup-note.md. Read .cre..."  exit 0  25.0s
+2026-11-25T08:49:02.190Z  node .crew/bin/ferryman.mjs pickup-note --dry  exit 0  0.2s

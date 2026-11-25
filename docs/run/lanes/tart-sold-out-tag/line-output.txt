@@ -1,0 +1,9 @@
+line: frankenstein, frankenstein-1
+line: grim-reaper, reaper-1
+line: round 1: PASS
+lane      tart-sold-out-tag (branch crew/tart-sold-out-tag)
+rounds    1 of 2 builds used
+verdict   PASS
+pictures  2 in /private/tmp/hollow-lane/.crew/evidence/tart-sold-out-tag: compare-home-phone.png, compare-home.png
+result    preview /private/tmp/hollow-lane/.crew/evidence/tart-sold-out-tag/pr.md
+EXIT 0

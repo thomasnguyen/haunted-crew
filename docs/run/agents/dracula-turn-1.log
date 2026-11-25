@@ -1,0 +1,50 @@
+I'll start by reading the two skills and checking the line's status.
+[tool] Read File
+[tool] Read File
+[tool] Check existing briefs and lanes
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+The existing `evening-hours` brief is a different change, so nothing covers this request yet. Next I'll find the product card files.
+[tool] Find files mentioning the tart
+[tool] status: Failed: Find files mentioning the tart
+[tool] List project root
+[tool] status: Failed: List project root
+Both commands were refused. I'll retry `ls` on its own.
+[tool] List project root
+[tool] status: Failed: List project root
+[tool] Read the home page markup
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Failed: Read File
+`cat` works with the cwd set. I'll read the stylesheet next.
+[tool] Read the stylesheet
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read the existing brief for overlap
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Nothing in the line covers this yet. The only brief, `evening-hours`, adds a banner under the header.
+
+1. **What changes:** The Moss Pistachio Tart card gets a small "Sold out by 2 pm" tag, placed above its title so it's seen first. The text is exactly that, and the tag is not clickable.
+2. **Pages:** home and home-phone. The tart card is on both.
+3. **What stays the same:** The Hollow Rye Loaf and Lantern Buns cards, the header, hero, main button and footer. The tart's name, description and $6 price stay as they are.
+
+`evening-hours` also edits `index.html` and `style.css`, but in other places (the header area, not the cards). The two shouldn't conflict.
+
+Shall I raise it?

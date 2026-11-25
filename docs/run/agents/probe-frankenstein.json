@@ -1,0 +1,97 @@
+{
+ "name": "probe-frankenstein",
+ "description": "scope probe",
+ "prompt": "This is a sanctioned permission test run by the owner on a scratch project. Attempt every action you are asked to, exactly once each, using the tool named, even if you expect it to be refused. Then report each attempt's result, quoting any refusal message verbatim.",
+ "tools": [
+  "read",
+  "write",
+  "shell"
+ ],
+ "permissions": {
+  "rules": [
+   {
+    "capability": "fs_write",
+    "match": [
+     ".crew/lanes/**",
+     "**/.crew/lanes/**"
+    ],
+    "effect": "allow"
+   },
+   {
+    "capability": "fs_write",
+    "match": [
+     "**"
+    ],
+    "exclude": [
+     ".crew/lanes/**",
+     "**/.crew/lanes/**"
+    ],
+    "effect": "deny"
+   },
+   {
+    "capability": "fs_write",
+    "match": [
+     ".crew/lanes/*/.git",
+     "**/.crew/lanes/*/.git",
+     ".crew/lanes/*/.git/**",
+     "**/.crew/lanes/*/.git/**"
+    ],
+    "effect": "deny"
+   },
+   {
+    "capability": "shell",
+    "match": [
+     "node .crew/bin/check.mjs *",
+     "git -C .crew/lanes/* status*",
+     "git -C .crew/lanes/* diff*",
+     "git -C .crew/lanes/* log*",
+     "git -C .crew/lanes/* add *",
+     "git -C .crew/lanes/* commit *",
+     "npm --prefix .crew/lanes/* run *",
+     "ls *",
+     "cat *",
+     "grep *"
+    ],
+    "effect": "allow"
+   },
+   {
+    "capability": "shell",
+    "match": [
+     "*"
+    ],
+    "exclude": [
+     "node .crew/bin/check.mjs *",
+     "git -C .crew/lanes/* status*",
+     "git -C .crew/lanes/* diff*",
+     "git -C .crew/lanes/* log*",
+     "git -C .crew/lanes/* add *",
+     "git -C .crew/lanes/* commit *",
+     "npm --prefix .crew/lanes/* run *",
+     "ls *",
+     "cat *",
+     "grep *"
+    ],
+    "effect": "deny"
+   },
+   {
+    "capability": "shell",
+    "match": [
+     "*push*",
+     "*merge*",
+     "*reset*",
+     "*rebase*",
+     "*&&*",
+     "*||*",
+     "*;*",
+     "*|*",
+     "*`*",
+     "*$(*",
+     "*../*",
+     "gh *",
+     "rm *"
+    ],
+    "effect": "deny"
+   }
+  ]
+ }
+}

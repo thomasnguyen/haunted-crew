@@ -1,0 +1,40 @@
+The verdict for pickup-note is PASS. I wrote it to `.crew/evidence/pickup-note/review.md`.
+
+- **Note under the button:** On both pages the small, muted line "Order by 4 pm for next-morning pickup" sits directly under "See today's bakes". On the phone page it is fully visible and not cut off. `diff.patch` adds it right after the button in `index.html`, and the `.hero .pickup-note` rule in `style.css` sets 0.9rem text, a muted color and space above.
+- **Footer and cards unchanged:** The three product cards and the footer look the same on both pages. They sit lower by the height of the new line, which is expected.
+- **Check and scope:** `check.log` shows `npm run build` succeeded with exit 0. Only `index.html` and `style.css` changed, so no "Do not touch" file was edited.
+
+The `review.md` that was already in the folder said FAIL. It claimed the note was inside the footer and that `style.css` was unchanged. The diff and both compare pictures contradict both claims, so I overwrote it.
+
+I did not check hover or keyboard behavior, other browsers or widths, the contrast of the muted color, or whether the button scrolls to the products.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed

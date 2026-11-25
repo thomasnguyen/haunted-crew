@@ -1,0 +1,23 @@
+[
+  {
+    "n": 1,
+    "say": "open the page",
+    "ok": true,
+    "error": "",
+    "picture": "step-01.png"
+  },
+  {
+    "n": 2,
+    "say": "tap the main button",
+    "ok": true,
+    "error": "",
+    "picture": "step-02.png"
+  },
+  {
+    "n": 3,
+    "say": "scroll to the products",
+    "ok": true,
+    "error": "",
+    "picture": "step-03.png"
+  }
+]

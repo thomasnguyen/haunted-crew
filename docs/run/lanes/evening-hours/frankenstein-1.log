@@ -1,0 +1,37 @@
+I added the banner under the header. It says "Open late on Fridays, until 11 pm".
+- `index.html` has the new `<p class="banner" data-testid="hours-banner">` between `</header>` and `<main>`. `style.css` has a `.banner` rule with the dark accent background, cream text, centered text, `0.5rem 1rem` padding, `0.95rem` font size and no margin. Long text wraps.
+- Commit: `184fb99` on `crew/evening-hours`. `node .crew/bin/check.mjs evening-hours` passed.
+- I did not check it in a browser. That leaves the 390 px fit, the no-sideways-scroll condition and the "everything else looks the same" condition unchecked. They need the before/after pictures.
+[tool] Run Command
+[tool] Read File
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed

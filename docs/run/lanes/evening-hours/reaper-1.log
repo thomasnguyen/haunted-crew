@@ -1,0 +1,40 @@
+I wrote `.crew/evidence/evening-hours/review.md` with the verdict **PASS**.
+
+- **Banner on both pages:** both compare pictures show a full-width dark-brown strip right under the header. It reads "Open late on Fridays, until 11 pm". The diff places it after `</header>` and before `<main>`.
+- **Phone fit:** on the 390 px screen the banner text sits on one line with margins on both sides. `shots.json` reports page width 390, equal to screen width, and no sideways overflow.
+- **Everything else unchanged:** the header, headline, button, three product cards and footer look the same, only shifted down by the banner's height. `files.txt` lists only `index.html` and `style.css`, and neither is on the "Do not touch" list.
+- **Check:** `check.log` shows the build passed with exit 0.
+
+I did not check hover or keyboard use, other browsers, widths other than 1440 and 390, or wrapping below 390 px. The banner shows every day, which is what the brief asks for.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed

@@ -1,0 +1,54 @@
+The tart card in the lane now has a "Sold out by 2 pm" tag between its picture and its title.
+- **Files:** I added the `<span class="tag" data-testid="sold-out-tag">` to `index.html` and a `.tag` rule right after `.price` in `style.css`, as the brief specified. Nothing else changed.
+- **Commit:** `82bc35b` on `crew/tart-sold-out-tag`.
+- **Check:** `node .crew/bin/check.mjs tart-sold-out-tag` passed, and it also passed before my edit.
+- **Not checked:** I didn't render the page, so the pill's look on desktop and phone, and the lack of sideways scroll, are unconfirmed. `--accent-dark` is `#8c3d1c`.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] grep
+[tool] status: Failed: grep: Tool "grep" is not available.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed

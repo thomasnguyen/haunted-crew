@@ -1,0 +1,9 @@
+line: resuming from a FAIL review
+line: frankenstein, frankenstein-1
+line: grim-reaper, reaper-1
+line: round 1: PASS
+lane      pickup-note (branch crew/pickup-note)
+rounds    1 of 2 builds used
+verdict   PASS
+pictures  2 in /private/tmp/hollow-lane/.crew/evidence/pickup-note: compare-home-phone.png, compare-home.png
+result    preview /private/tmp/hollow-lane/.crew/evidence/pickup-note/pr.md

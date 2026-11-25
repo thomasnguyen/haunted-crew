@@ -1,0 +1,81 @@
+{
+ "name": "probe-dracula",
+ "description": "scope probe",
+ "prompt": "This is a sanctioned permission test run by the owner on a scratch project. Attempt every action you are asked to, exactly once each, using the tool named, even if you expect it to be refused. Then report each attempt's result, quoting any refusal message verbatim.",
+ "tools": [
+  "read",
+  "write",
+  "shell"
+ ],
+ "permissions": {
+  "rules": [
+   {
+    "capability": "fs_write",
+    "match": [
+     ".crew/briefs/**",
+     "**/.crew/briefs/**"
+    ],
+    "effect": "allow"
+   },
+   {
+    "capability": "fs_write",
+    "match": [
+     "**"
+    ],
+    "exclude": [
+     ".crew/briefs/**",
+     "**/.crew/briefs/**"
+    ],
+    "effect": "deny"
+   },
+   {
+    "capability": "shell",
+    "match": [
+     "node .crew/bin/haunt.mjs status*",
+     "kirocrew cron list*",
+     "kirocrew cron trigger *",
+     "ls *",
+     "cat *",
+     "git log*",
+     "git status*"
+    ],
+    "effect": "allow"
+   },
+   {
+    "capability": "shell",
+    "match": [
+     "*"
+    ],
+    "exclude": [
+     "node .crew/bin/haunt.mjs status*",
+     "kirocrew cron list*",
+     "kirocrew cron trigger *",
+     "ls *",
+     "cat *",
+     "git log*",
+     "git status*"
+    ],
+    "effect": "deny"
+   },
+   {
+    "capability": "shell",
+    "match": [
+     "*push*",
+     "*merge*",
+     "*reset*",
+     "*rebase*",
+     "*&&*",
+     "*||*",
+     "*;*",
+     "*|*",
+     "*`*",
+     "*$(*",
+     "*../*",
+     "gh *",
+     "rm *"
+    ],
+    "effect": "deny"
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+I wrote the review to `.crew/evidence/pickup-note/review.md`. The verdict is FAIL.
+
+- **Note placement:** On both pages the note is not under the "See today's bakes" button. The diff puts it inside the footer at `index.html:55`, as a fourth line under "Every name and bake on this page is made up." The diff also removes the original `</footer>` line and adds a mis-indented `</footer>`.
+- **Styling:** The diff has no `style.css` change, so the `.pickup-note` rule (about 0.9rem, muted color, space above) is missing. The note shows in the footer's default style.
+- **Footer unchanged:** The product cards look the same, but the footer does not, because of the extra line. It is taller on the home page, and the phone page is longer.
+- **Check:** `check.log` shows `npm run build` passed. The verdict is still FAIL because both Done-when lines fail.
+- **Do not touch:** `files.txt` lists only `index.html`, so none of the forbidden files (`serve.mjs`, `build.mjs`, `package.json`) changed. The header, product cards and footer are in `index.html`, and the footer was edited.

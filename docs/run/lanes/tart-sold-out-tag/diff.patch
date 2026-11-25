@@ -1,0 +1,24 @@
+diff --git a/index.html b/index.html
+index 5ca3c1c..d84856d 100644
+--- a/index.html
++++ b/index.html
+@@ -40,6 +40,7 @@
+         </li>
+         <li class="card">
+           <div class="card-art art-tart" role="img" aria-label="A green pistachio tart"></div>
++          <span class="tag" data-testid="sold-out-tag">Sold out by 2 pm</span>
+           <h3>Moss Pistachio Tart</h3>
+           <p>A buttery shell, a green pistachio cream and a pinch of sea salt.</p>
+           <p class="price">$6</p>
+diff --git a/style.css b/style.css
+index c81acd4..0fd208b 100644
+--- a/style.css
++++ b/style.css
+@@ -85,6 +85,7 @@ main { max-width: 64rem; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
+ .card h3 { font-size: 1.2rem; }
+ .card p { color: var(--muted); }
+ .price { font: 700 1.1rem system-ui, sans-serif; color: var(--accent-dark) !important; }
++.tag { display: inline-block; margin-bottom: 0.6rem; padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--accent-dark); color: #fff; font: 700 0.8rem system-ui, sans-serif; }
+ 
+ .card-art { height: 8rem; border-radius: 10px; margin-bottom: 0.9rem; }
+ .art-rye { background: radial-gradient(ellipse at 50% 60%, #7a4a2a 0 55%, #4e2e18 56% 100%); }

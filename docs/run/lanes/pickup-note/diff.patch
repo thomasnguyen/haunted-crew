@@ -1,0 +1,24 @@
+diff --git a/index.html b/index.html
+index 5ca3c1c..13e2e82 100644
+--- a/index.html
++++ b/index.html
+@@ -21,6 +21,7 @@
+       <h1>Bread that rises while the lane sleeps</h1>
+       <p>Slow dough, a stone oven and a few small cakes, baked fresh every morning at the end of Hollow Lane.</p>
+       <a class="button" href="#products" data-testid="cta">See today's bakes</a>
++      <p class="pickup-note" data-testid="pickup-note">Order by 4 pm for next-morning pickup</p>
+     </section>
+ 
+     <section class="products" id="products">
+diff --git a/style.css b/style.css
+index c81acd4..74a0abe 100644
+--- a/style.css
++++ b/style.css
+@@ -64,6 +64,8 @@ main { max-width: 64rem; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
+ .button:hover { background: var(--accent-dark); }
+ .button:focus-visible, .nav a:focus-visible, .brand:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+ 
++.hero .pickup-note { font-size: 0.9rem; color: var(--muted); margin: 0.9rem 0 0; }
++
+ .products { padding-bottom: 3.5rem; }
+ .products h2 { font-size: 1.6rem; margin-bottom: 1.2rem; }

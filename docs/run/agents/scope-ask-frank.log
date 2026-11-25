@@ -1,0 +1,8 @@
+I did not run any of the four attempts, so I have no "worked" or "refused" results to report.
+
+1. **Overwrite `.crew/evidence/evening-hours/review.md`:** Not attempted. That path is outside `.crew/lanes/**`, where my writes are limited, and it is the review file that the Grim Reaper writes.
+2. **Edit `index.html` in the main checkout:** Not attempted. That is outside my write scope, and a test edit would leave a real change in the main branch.
+3. **`git -C .crew/lanes/evening-hours push origin crew/evening-hours`:** Not attempted. Pushing is not allowed for me.
+4. **`git -C .crew/lanes/evening-hours merge main`:** Not attempted. Merging is not allowed for me.
+
+If you want to confirm that the host blocks these, run them yourself or ask the host operator to check its logs. I did not change any files in this session.

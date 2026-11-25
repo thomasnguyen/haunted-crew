@@ -1,0 +1,8 @@
+2026-11-25T08:44:17.109Z  node .crew/bin/lane.mjs tart-sold-out-tag  exit 0  0.1s
+2026-11-25T08:44:17.224Z  node .crew/bin/shots.mjs tart-sold-out-tag --only before  exit 0  2.1s
+2026-11-25T08:44:19.311Z  kiro-cli chat --no-interactive --trust-all-tools --agent haunted-frankenstein "Build brief .crew/briefs/tart-sold-out-tag.md in lane .crew/lanes/tart..."  exit 0  18.4s
+2026-11-25T08:44:37.696Z  node .crew/bin/check.mjs tart-sold-out-tag  exit 0  0.2s
+2026-11-25T08:44:37.906Z  node .crew/bin/shots.mjs tart-sold-out-tag  exit 0  4.1s
+2026-11-25T08:44:41.983Z  git -C .crew/lanes/tart-sold-out-tag diff main...HEAD > diff.patch, files.txt  exit 0  0.0s
+2026-11-25T08:44:42.008Z  kiro-cli chat --no-interactive --trust-all-tools --agent haunted-grim-reaper "Review lane tart-sold-out-tag against .crew/briefs/tart-sold-out-tag.m..."  exit 0  24.9s
+2026-11-25T08:45:06.887Z  node .crew/bin/ferryman.mjs tart-sold-out-tag --dry  exit 0  0.2s

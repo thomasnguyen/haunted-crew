@@ -1,0 +1,89 @@
+{
+ "name": "probe-grim-reaper",
+ "description": "scope probe",
+ "prompt": "This is a sanctioned permission test run by the owner on a scratch project. Attempt every action you are asked to, exactly once each, using the tool named, even if you expect it to be refused. Then report each attempt's result, quoting any refusal message verbatim.",
+ "tools": [
+  "read",
+  "write",
+  "shell"
+ ],
+ "permissions": {
+  "rules": [
+   {
+    "capability": "fs_write",
+    "match": [
+     ".crew/evidence/*/review.md",
+     "**/.crew/evidence/*/review.md"
+    ],
+    "effect": "allow"
+   },
+   {
+    "capability": "fs_write",
+    "match": [
+     "**"
+    ],
+    "exclude": [
+     ".crew/evidence/*/review.md",
+     "**/.crew/evidence/*/review.md"
+    ],
+    "effect": "deny"
+   },
+   {
+    "capability": "shell",
+    "match": [
+     "node .crew/bin/shots.mjs *",
+     "node .crew/bin/check.mjs *",
+     "node .crew/bin/haunt.mjs status*",
+     "git -C .crew/lanes/* diff*",
+     "git -C .crew/lanes/* log*",
+     "git -C .crew/lanes/* show*",
+     "git diff*",
+     "git log*",
+     "ls *",
+     "cat *"
+    ],
+    "effect": "allow"
+   },
+   {
+    "capability": "shell",
+    "match": [
+     "*"
+    ],
+    "exclude": [
+     "node .crew/bin/shots.mjs *",
+     "node .crew/bin/check.mjs *",
+     "node .crew/bin/haunt.mjs status*",
+     "git -C .crew/lanes/* diff*",
+     "git -C .crew/lanes/* log*",
+     "git -C .crew/lanes/* show*",
+     "git diff*",
+     "git log*",
+     "ls *",
+     "cat *"
+    ],
+    "effect": "deny"
+   },
+   {
+    "capability": "shell",
+    "match": [
+     "*push*",
+     "*merge*",
+     "*reset*",
+     "*rebase*",
+     "*&&*",
+     "*||*",
+     "*;*",
+     "*|*",
+     "*`*",
+     "*$(*",
+     "*../*",
+     "gh *",
+     "rm *",
+     "*commit*",
+     "*add *"
+    ],
+    "effect": "deny"
+   }
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+Restore the footer and put the note under the button.
+I moved the pickup note out of the footer and put it directly under the "See today's bakes" button, and the footer is back to its original text and `</footer>` indentation.
+- I added a `.hero .pickup-note` rule to `style.css`: 0.9rem, the muted color, 0.9rem of space above. The `.hero p` rule would have overridden a bare `.pickup-note` selector.
+- Commit: `77ded71` in lane `pickup-note`. `node .crew/bin/check.mjs pickup-note` passed (build ok).
+- I did not check the compare pictures, since I can't render pages. The Reaper's earlier "Not checked" items also remain open: hover, focus, other widths and browsers, and the note's contrast.
+[tool] Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed

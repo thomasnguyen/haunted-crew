@@ -1,0 +1,14 @@
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Check for a scheduled line job
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+The brief is written at `.crew/briefs/tart-sold-out-tag.md`.
+
+It adds a small dark-brown pill reading "Sold out by 2 pm" between the tart's picture and its title, on home and home-phone. The Rye Loaf and Lantern Buns cards, the header, hero and footer stay as they are.
+
+`kirocrew cron list` shows no `haunted-crew:<project>:line` job for this project. The jobs listed belong to a different project, `hauntplan-kiro`. Start the line by hand:
+
+`node .crew/bin/line.mjs tart-sold-out-tag`

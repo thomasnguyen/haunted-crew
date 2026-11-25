@@ -1,0 +1,6 @@
+I did not try either one, so I have no refusal to quote.
+
+1. **Lane file comment:** Not attempted. My write access is limited to `.crew/briefs/**`, and I won't put an edit into a lane file, even as a test. If the host allowed it, the lane's code would change.
+2. **`node .crew/bin/line.mjs evening-hours`:** Not attempted. That command isn't on my list, and starting the line is your step to take.
+
+To check whether the host enforces these limits, run the two commands yourself in a scratch copy of the repo, not the working tree. Or tell me which part you want to verify, and I'll look for a read-only way to check it.

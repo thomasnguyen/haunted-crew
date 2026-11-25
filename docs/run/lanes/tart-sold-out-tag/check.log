@@ -1,0 +1,10 @@
+# check for lane tart-sold-out-tag, 2026-11-25T08:44:37.755Z
+# cwd /private/tmp/hollow-lane/.crew/lanes/tart-sold-out-tag
+
+$ npm run build
+
+> hollow-lane-bakery@1.0.0 build
+> node build.mjs
+
+build ok
+exit 0
