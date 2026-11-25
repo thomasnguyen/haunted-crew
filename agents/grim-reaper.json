@@ -47,6 +47,7 @@
           "git -C .crew/lanes/* show*",
           "git diff*",
           "git log*",
+          "ls",
           "ls *",
           "cat *"
         ],
@@ -66,6 +67,7 @@
           "git -C .crew/lanes/* show*",
           "git diff*",
           "git log*",
+          "ls",
           "ls *",
           "cat *"
         ],

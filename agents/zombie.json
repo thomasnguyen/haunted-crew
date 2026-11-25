@@ -38,6 +38,7 @@
         "capability": "shell",
         "match": [
           "node .crew/bin/zombie.mjs*",
+          "ls",
           "ls *",
           "cat *"
         ],
@@ -50,6 +51,7 @@
         ],
         "exclude": [
           "node .crew/bin/zombie.mjs*",
+          "ls",
           "ls *",
           "cat *"
         ],

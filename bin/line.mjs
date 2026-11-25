@@ -15,6 +15,8 @@
 // kiro-cli is $KIRO_CLI, else kiro-cli on PATH, else ~/.local/bin/kiro-cli. One agent call may take 25 minutes at most.
 // Before each Grim Reaper call the lane's diff against main is saved as .crew/evidence/<lane>/diff.patch (and the changed
 // file names as files.txt), because the Reaper's shell may not run git; it reads the files instead.
+// A lane that already has a review.md starting with FAIL is not built again: round 1 sends Frankenstein the same "fix only
+// the FAIL lines" instruction later rounds get. Before pictures that already exist for every page are not shot again.
 // Every step is appended to .crew/evidence/<lane>/line.log with its time, command and exit code. The agents' own
 // output is kept in frankenstein-<round>.log and reaper-<round>.log next to it.
 import { spawnSync } from 'node:child_process'
@@ -71,11 +73,18 @@ const script = (file, ...argv) => {
   return run(['node', relative(main, path), ...argv], process.execPath, [path, ...argv])
 }
 
-// a. the lane
-if (listLanes(main).some((l) => l.name === name)) record(`lane ${name} exists, kept`, 0)
+// a. the lane. A lane that already has a FAIL review (the scheduled Grim Reaper may have written it) is fixed, not rebuilt.
+const laneExisted = listLanes(main).some((l) => l.name === name)
+const resuming = rounds > 0 && laneExisted && reviewSaysFail()
+if (laneExisted) record(`lane ${name} exists, kept`, 0)
 else if (script('lane.mjs', name).code !== 0) stop('could not make the lane')
-// b. before pictures, from main, before anything is built
-if (script('shots.mjs', name, '--only', 'before').code !== 0) stop('could not take the before pictures')
+if (resuming) {
+  record('resuming from a FAIL review', 0)
+  say('resuming from a FAIL review')
+}
+// b. before pictures, from main, before anything is built. Kept when every page already has one.
+if (beforePicturesExist()) record('before pictures exist for every page, shots --only before skipped', 0)
+else if (script('shots.mjs', name, '--only', 'before').code !== 0) stop('could not take the before pictures')
 
 let used = 0
 let failedStep = false
@@ -86,7 +95,7 @@ for (let round = 1; round <= Math.max(rounds, 1); round++) {
   if (rounds > 0) {
     used = round
     // c. Frankenstein builds, or fixes the FAIL lines of the last review
-    const retry = round > 1 ? ` The Grim Reaper failed this build. Fix only the FAIL lines in .crew/evidence/${name}/review.md.` : ''
+    const retry = round > 1 || resuming ? ` The Grim Reaper failed this build. Fix only the FAIL lines in .crew/evidence/${name}/review.md.` : ''
     const built = agent('frankenstein', `frankenstein-${round}.log`, `Build brief .crew/briefs/${name}.md in lane .crew/lanes/${name}.${retry}`)
     if (built.code !== 0) stop(`Frankenstein did not finish (see ${join(evidence, `frankenstein-${round}.log`)})`)
   }
@@ -152,6 +161,19 @@ function saveDiff() {
     say(error.message)
   }
   record(`git -C ${relative(main, lane)} diff ${mainBranch}...HEAD > diff.patch, files.txt`, code, started)
+}
+
+// Line 1 of review.md is the verdict; this reads an existing one without caring how old it is.
+function reviewSaysFail() {
+  const file = join(evidence, 'review.md')
+  return existsSync(file) && readFileSync(file, 'utf8').split('\n')[0].trim() === 'FAIL'
+}
+
+// The same page list shots.mjs uses: the brief's Pages: line, else every config page.
+function beforePicturesExist() {
+  const briefPages = readBrief(main, name).pages
+  const wanted = briefPages.length ? briefPages : (loadConfig(main).pages ?? []).map((p) => p.name)
+  return wanted.length > 0 && wanted.every((page) => existsSync(join(evidence, `before-${page}.png`)))
 }
 
 function record(shown, code, started = Date.now(), note = '') {

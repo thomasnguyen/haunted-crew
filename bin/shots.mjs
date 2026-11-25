@@ -181,20 +181,19 @@ async function runStep(page, step, stepErrors, base) {
 }
 
 // Before and after side by side, drawn by the same browser from data URLs so no image library is needed.
+// The labels share one grid row, so a label that wraps pushes both pictures down together and they start at the same y.
 async function drawCompare(spec, beforeFile, afterFile) {
   const phone = Boolean(spec.phone)
   const shown = phone ? 390 : 900 // css width of each picture
   const data = (file) => `data:image/png;base64,${readFileSync(file).toString('base64')}`
   const esc = (text) => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-  const figure = (kind, file) => `<figure style="margin:0;width:${shown}px">
-      <figcaption style="margin-bottom:10px">${esc(labels[kind])} · ${esc(spec.name)}</figcaption>
-      <img src="${data(file)}" style="display:block;width:${shown}px;border-radius:10px;outline:3px solid ${kind === 'after' ? '#ffc93f' : '#6b5a66'}">
-    </figure>`
+  const label = (kind) => `<div style="margin-bottom:10px">${esc(labels[kind])} · ${esc(spec.name)}</div>`
+  const picture = (kind, file) => `<img src="${data(file)}" style="display:block;width:${shown}px;border-radius:10px;outline:3px solid ${kind === 'after' ? '#ffc93f' : '#6b5a66'}">`
   const page = await browser.newPage({ viewport: { width: shown * 2 + 72, height: 400 }, deviceScaleFactor: phone ? 2 : 1 })
   try {
     await page.setContent(`<body style="margin:0;background:#1c0f1a;color:#ffe3cf;font:700 18px system-ui;padding:24px">
       <p style="margin:0 0 18px;font-size:22px;color:#ffc93f">${esc(caption)}</p>
-      <div style="display:flex;gap:24px;align-items:flex-start">${figure('before', beforeFile)}${figure('after', afterFile)}</div></body>`, { waitUntil: 'load' })
+      <div style="display:grid;grid-template-columns:${shown}px ${shown}px;column-gap:24px;align-items:start">${label('before')}${label('after')}${picture('before', beforeFile)}${picture('after', afterFile)}</div></body>`, { waitUntil: 'load' })
     const file = join(out, `compare-${spec.name}.png`)
     await page.screenshot({ path: file, fullPage: true })
     return file

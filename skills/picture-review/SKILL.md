@@ -14,7 +14,7 @@ triggers: review, picture, compare, pass, fail, review.md, evidence
 
 1. Read the brief. List its "Done when" lines.
 2. Read `check.log`. If the check failed, the verdict is FAIL.
-3. Read the diff: `git -C .crew/lanes/<name> diff main...HEAD`. Use it to find file:line for causes and to spot edits outside the brief's scope (a "Do not touch" file in the diff is a FAIL).
+3. Read the diff: `.crew/evidence/<name>/diff.patch`, and `.crew/evidence/<name>/files.txt` for the changed file names (`line.mjs` writes both). Only if they are missing, run `git -C .crew/lanes/<name> diff main...HEAD` as one command on its own. Use the diff to find file:line for causes and to spot edits outside the brief's scope (a "Do not touch" file in the diff is a FAIL).
 4. Look at each compare picture with your read tool. For each Done-when line, find the page it names and compare the two sides.
 5. For every "unchanged on purpose" line, check that region looks the same on both sides.
 6. Judge only from the pictures and the diff. Never from the builder's report.
