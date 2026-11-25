@@ -1,25 +1,67 @@
 {
   "name": "haunted-crew",
   "version": "0.1.0",
-  "displayName": "Haunted Crew",
-  "description": "A Kiro Crew app: Haunted Crew",
-  "author": "thomasnguyen",
+  "displayName": "The Haunted Crew",
+  "description": "Runs a web project's changes down a small line of monsters: Dracula writes a brief, Frankenstein builds it in its own git worktree, and the Grim Reaper judges before and after pictures, with a page that shows every lane. Each monster has a narrow write scope enforced by deny rules in its permissions, so a review can never edit code and a builder can never leave its lane.",
+  "author": "Thomas Nguyen",
+  "license": "MIT",
   "iconPath": "assets/icon.png",
+  "tags": ["web", "code-review", "screenshots", "git-worktree", "agents", "visual-testing"],
+  "highlights": [
+    "Dracula turns each request into one brief with Done-when lines, and Frankenstein builds it in its own git worktree so your main checkout stays untouched",
+    "Every agent's write scope is enforced by deny rules in its permissions, not only by its prompt: the Grim Reaper can write only review.md and Dracula only briefs",
+    "The shots script takes the same pages before and after a change and draws a side-by-side compare picture for each one",
+    "The Grim Reaper reads those pictures and answers PASS or FAIL for each Done-when line of the brief",
+    "A dashboard page lists every lane with its verdict, its compare pictures and its pull request link, through routes that only read"
+  ],
+  "useCases": [
+    "When you have a change in mind but no spec, ask dracula for a brief to get one file with a title, Done-when lines and the pages to shoot",
+    "When a brief is ready, have frankenstein build it in its own lane to get a branch you can inspect while main stays as it is",
+    "When a lane is built, run shots and ask grim-reaper to read the before and after pictures to get PASS or FAIL for each Done-when line",
+    "When you come back after a while, open the Haunted Crew page to see every lane's verdict and compare pictures in one place"
+  ],
+  "configuration": [
+    "Install and enable the app: kirocrew app install <path to this folder>, then kirocrew app enable haunted-crew",
+    "To try it first, run node <app folder>/bin/haunt.mjs demo /tmp/hollow-lane, which copies a small sample site, makes it a git repository and sets it up",
+    "To use it on your own project, run node <app folder>/bin/haunt.mjs init inside that project's git repository; it copies the scripts into .crew/bin/ and keeps .crew/ out of git",
+    "Edit .crew/config.json in the project: the dev command, the check command and the pages to shoot"
+  ],
   "agents": [
-    "agents/sample-agent.json"
+    "agents/dracula.json",
+    "agents/frankenstein.json",
+    "agents/grim-reaper.json",
+    "agents/raven.json",
+    "agents/zombie.json"
   ],
   "skills": [
-    "skills/sample-skill"
+    "skills/brief-writing",
+    "skills/haunted-line",
+    "skills/picture-review"
   ],
-  "tags": [],
   "ui": {
     "entry": "dist/index.mjs",
     "pages": [
       {
         "route": "/apps/haunted-crew",
         "label": "Haunted Crew",
-        "icon": "Package"
+        "icon": "Ghost"
       }
     ]
+  },
+  "backend": {
+    "hooks": {
+      "routes": "backend.routes:register_routes"
+    }
+  },
+  "permissions": {
+    "api": ["/api/apps/haunted-crew/*"],
+    "events": [],
+    "storage": false,
+    "cron": false,
+    "network": false
+  },
+  "dependencies": {
+    "commands": ["node", "git", "kiro-cli"],
+    "optionalCommands": ["gh"]
   }
 }
