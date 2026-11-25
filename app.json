@@ -2,7 +2,7 @@
   "name": "haunted-crew",
   "version": "0.1.0",
   "displayName": "The Haunted Crew",
-  "description": "Runs a web project's changes down a small line of monsters: Dracula writes a brief, Frankenstein builds it in its own git worktree, and the Grim Reaper judges before and after pictures, with a page that shows every lane. Each monster has a narrow write scope enforced by deny rules in its permissions, so a review can never edit code and a builder can never leave its lane.",
+  "description": "Runs a web project's changes down a small line of monsters: Dracula writes a brief, Frankenstein builds it in its own git worktree, and the Grim Reaper judges before and after pictures. A script then writes the pull request for a pass, a Zombie walks the live site on a phone, and a page shows every lane. Each monster has a narrow write scope enforced by deny rules in its permissions, so a review can never edit code and a builder can never leave its lane.",
   "author": "Thomas Nguyen",
   "license": "MIT",
   "iconPath": "assets/icon.png",
@@ -11,20 +11,26 @@
     "Dracula turns each request into one brief with Done-when lines, and Frankenstein builds it in its own git worktree so your main checkout stays untouched",
     "Every agent's write scope is enforced by deny rules in its permissions, not only by its prompt: the Grim Reaper can write only review.md and Dracula only briefs",
     "The shots script takes the same pages before and after a change and draws a side-by-side compare picture for each one",
-    "The Grim Reaper reads those pictures and answers PASS or FAIL for each Done-when line of the brief",
+    "The Grim Reaper reads those pictures and answers PASS or FAIL for each Done-when line; line.mjs runs the whole line for one brief and sends a FAIL review back to Frankenstein to fix only the failed lines, for at most two builds",
+    "The Ferryman script turns a passed lane into a pull request body with the pictures, or opens the pull request with --open; it never merges and never force-pushes",
+    "The Zombie walks the live site on a 390x844 touch screen and a report says what a first-time visitor sees; schedule.mjs can register the Ferryman, the Grim Reaper, the line and the Zombie walk as Crew jobs, paused until you start them",
     "A dashboard page lists every lane with its verdict, its compare pictures and its pull request link, through routes that only read"
   ],
   "useCases": [
     "When you have a change in mind but no spec, ask dracula for a brief to get one file with a title, Done-when lines and the pages to shoot",
-    "When a brief is ready, have frankenstein build it in its own lane to get a branch you can inspect while main stays as it is",
-    "When a lane is built, run shots and ask grim-reaper to read the before and after pictures to get PASS or FAIL for each Done-when line",
+    "When a brief is ready, run line.mjs <brief> to get a lane with a built branch, before and after pictures, a PASS or FAIL review and a pull request preview, while main stays as it is",
+    "When a review fails, run line.mjs on the same brief again to have frankenstein fix only the failed lines and the grim-reaper read the new pictures",
+    "When a lane has passed, run ferryman.mjs --open to get a pull request with the compare pictures, which you merge yourself",
+    "When you want to know how a first-time visitor finds the live site on a phone, run the zombie to get a walk with a picture per step and a report",
     "When you come back after a while, open the Haunted Crew page to see every lane's verdict and compare pictures in one place"
   ],
   "configuration": [
     "Install and enable the app: kirocrew app install <path to this folder>, then kirocrew app enable haunted-crew",
     "To try it first, run node <app folder>/bin/haunt.mjs demo /tmp/hollow-lane, which copies a small sample site, makes it a git repository and sets it up",
     "To use it on your own project, run node <app folder>/bin/haunt.mjs init inside that project's git repository; it copies the scripts into .crew/bin/ and keeps .crew/ out of git",
-    "Edit .crew/config.json in the project: the dev command, the check command and the pages to shoot"
+    "Edit .crew/config.json in the project: the dev command, the check command and the pages to shoot",
+    "To run a brief down the whole line, run node .crew/bin/line.mjs <brief> in the project; add --open to let the Ferryman open the pull request (it needs a logged-in gh)",
+    "Optional: node .crew/bin/schedule.mjs shows the Crew jobs it would register; --apply registers them paused and --live starts them"
   ],
   "agents": [
     "agents/dracula.json",
