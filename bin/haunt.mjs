@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The Haunted Crew's own command: set a project up, show where every change stands, try the crew on a sample.
-//   node haunt.mjs init [--project <dir>]   copy these scripts (and the agents/ files) into <project>/.crew/, write .crew/config.json if
-//                                           missing, keep .crew/ out of git locally, remember the project
+//   node haunt.mjs init [--project <dir>]   copy these scripts, the agents/ files and the skills/ folder into <project>/.crew/,
+//                                           write .crew/config.json if missing, keep .crew/ out of git locally, remember the project
 //   node haunt.mjs status [--json]          every brief and lane of the current project with its derived status
 //   node haunt.mjs demo <dir>               a fresh copy of sample/ (git repo, npm install, init, sample brief)
 // A lane's status comes from files and git only: ready, building, built, passed, failed, pr-preview, pr.
@@ -49,6 +49,12 @@ function init(projectArg) {
     mkdirSync(join(crewDir(main), 'agents'), { recursive: true })
     for (const file of readdirSync(agents).filter((f) => f.endsWith('.json'))) copyFileSync(join(agents, file), join(crewDir(main), 'agents', file))
   }
+  // Outside a Crew chat kiro-cli cannot see the skills Crew registered, so the agents read these project copies
+  // (resources "skill://.crew/skills/*/SKILL.md"). Overwritten on every init, like bin/.
+  const skills = join(import.meta.dirname, '..', 'skills')
+  if (existsSync(skills) && resolve(skills) !== resolve(crewDir(main), 'skills')) {
+    cpSync(skills, join(crewDir(main), 'skills'), { recursive: true, force: true })
+  }
   for (const dir of ['briefs', 'evidence']) mkdirSync(join(crewDir(main), dir), { recursive: true })
 
   const config = join(crewDir(main), 'config.json')
@@ -60,6 +66,7 @@ function init(projectArg) {
 
   console.log(`haunted-crew: ready in ${main}`)
   console.log(`  scripts   ${target}`)
+  console.log(`  skills    ${join(crewDir(main), 'skills')}`)
   console.log(`  config    ${config}${wroteConfig ? ' (new, edit the dev command, check and pages to fit this project)' : ' (kept as it was)'}`)
   console.log('Next:')
   console.log('  1. write a brief in .crew/briefs/<name>.md (or ask Dracula)')

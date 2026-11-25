@@ -13,13 +13,15 @@
 //   --agents local copies this app's agents/*.json to <project>/.kiro/agents/haunted-<name>.json (kept out of git
 //   through .git/info/exclude) and uses those, so a project copy wins over the global one with the same name.
 // kiro-cli is $KIRO_CLI, else kiro-cli on PATH, else ~/.local/bin/kiro-cli. One agent call may take 25 minutes at most.
+// Before each Grim Reaper call the lane's diff against main is saved as .crew/evidence/<lane>/diff.patch (and the changed
+// file names as files.txt), because the Reaper's shell may not run git; it reads the files instead.
 // Every step is appended to .crew/evidence/<lane>/line.log with its time, command and exit code. The agents' own
 // output is kept in frankenstein-<round>.log and reaper-<round>.log next to it.
 import { spawnSync } from 'node:child_process'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join, relative } from 'node:path'
-import { assertLaneName, evidenceDir, fail, git, laneStatuses, listLanes, projectRoot, readBrief } from './lib.mjs'
+import { assertLaneName, evidenceDir, fail, git, laneDir, laneStatuses, listLanes, loadConfig, projectRoot, readBrief } from './lib.mjs'
 
 const USAGE = `usage: node .crew/bin/line.mjs <brief> [--rounds 2] [--model <id>] [--open] [--agents crew|local]
        node .crew/bin/line.mjs --next [--rounds 2] [--model <id>] [--open] [--agents crew|local]
@@ -93,8 +95,9 @@ for (let round = 1; round <= Math.max(rounds, 1); round++) {
   if (script('shots.mjs', name).code !== 0) failedStep = true
   if (rounds === 0) break
   // f. the Grim Reaper
+  saveDiff()
   const started = Date.now()
-  agent('grim-reaper', `reaper-${round}.log`, `Review lane ${name} against .crew/briefs/${name}.md. Look at every .crew/evidence/${name}/compare-*.png. Write .crew/evidence/${name}/review.md.`)
+  agent('grim-reaper', `reaper-${round}.log`, `Review lane ${name} against .crew/briefs/${name}.md. Read .crew/evidence/${name}/diff.patch first: it is the whole change. .crew/evidence/${name}/files.txt lists the changed files. Look at every .crew/evidence/${name}/compare-*.png. Write .crew/evidence/${name}/review.md.`)
   verdict = readVerdict(started, round)
   say(`round ${round}: ${verdict}`)
   if (verdict === 'PASS') break
@@ -133,6 +136,22 @@ function run(shown, command, argv, { output, timeout } = {}) {
     if (!output) process.stdout.write(text.split('\n').slice(-16).join('\n'))
   }
   return { code, text }
+}
+
+// The diff is main...HEAD (what the lane added since it left main), not main..HEAD, so later commits on main do not show up.
+function saveDiff() {
+  const started = Date.now()
+  const { mainBranch } = loadConfig(main)
+  const lane = laneDir(main, name)
+  let code = 0
+  try {
+    writeFileSync(join(evidence, 'diff.patch'), git(lane, 'diff', `${mainBranch}...HEAD`) + '\n')
+    writeFileSync(join(evidence, 'files.txt'), git(lane, 'diff', '--name-only', `${mainBranch}...HEAD`) + '\n')
+  } catch (error) {
+    code = 1
+    say(error.message)
+  }
+  record(`git -C ${relative(main, lane)} diff ${mainBranch}...HEAD > diff.patch, files.txt`, code, started)
 }
 
 function record(shown, code, started = Date.now(), note = '') {
