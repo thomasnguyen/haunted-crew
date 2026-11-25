@@ -1,0 +1,25 @@
+{
+  "name": "haunted-crew",
+  "version": "0.1.0",
+  "displayName": "Haunted Crew",
+  "description": "A Kiro Crew app: Haunted Crew",
+  "author": "thomasnguyen",
+  "iconPath": "assets/icon.png",
+  "agents": [
+    "agents/sample-agent.json"
+  ],
+  "skills": [
+    "skills/sample-skill"
+  ],
+  "tags": [],
+  "ui": {
+    "entry": "dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/haunted-crew",
+        "label": "Haunted Crew",
+        "icon": "Package"
+      }
+    ]
+  }
+}
