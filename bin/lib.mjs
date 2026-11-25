@@ -94,15 +94,18 @@ export function listLanes(main) {
 }
 
 // A brief is markdown: a "# <name>: <title>" line, a "Pages: a, b" line, and bullets under "## Done when".
+// Older briefs used bullets instead: "- **Pages:** a, b" and "- **Done when:**" with nested bullets. Both parse.
 export function readBrief(main, name) {
   const file = join(crewDir(main), 'briefs', `${name}.md`)
   if (!existsSync(file)) return null
   const text = readFileSync(file, 'utf8')
   const heading = text.match(/^#\s+(.+?)\s*$/m)?.[1] ?? name
   const title = heading.startsWith(`${name}:`) ? heading.slice(name.length + 1).trim() : heading
-  const pages = (text.match(/^Pages:[ \t]*(.+)$/m)?.[1] ?? '').split(',').map((p) => p.trim()).filter(Boolean)
-  const done = (text.split(/^##\s+Done when\s*$/m)[1] ?? '')
-    .split(/^##\s/m)[0]
+  const pages = (text.match(/^(?:-\s+\*\*Pages:\*\*|Pages:)[ \t]*(.+)$/m)?.[1] ?? '').split(',').map((p) => p.trim()).filter(Boolean)
+  const headed = text.split(/^##\s+Done when\s*$/m)[1]
+  const bulleted = text.split(/^-\s+\*\*Done when:?\*\*:?\s*$/m)[1]
+  const section = headed !== undefined ? headed.split(/^##\s/m)[0] : (bulleted ?? '').split(/^(?:##\s|-\s+\*\*)/m)[0]
+  const done = section
     .split('\n')
     .map((l) => l.match(/^\s*(?:[-*]|\d+\.)\s+(?:\[[ xX]\]\s+)?(.*\S)\s*$/)?.[1])
     .filter(Boolean)
