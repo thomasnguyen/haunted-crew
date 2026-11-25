@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The Haunted Crew's own command: set a project up, show where every change stands, try the crew on a sample.
-//   node haunt.mjs init [--project <dir>]   copy these scripts into <project>/.crew/bin/, write .crew/config.json if
+//   node haunt.mjs init [--project <dir>]   copy these scripts (and the agents/ files) into <project>/.crew/, write .crew/config.json if
 //                                           missing, keep .crew/ out of git locally, remember the project
 //   node haunt.mjs status [--json]          every brief and lane of the current project with its derived status
 //   node haunt.mjs demo <dir>               a fresh copy of sample/ (git repo, npm install, init, sample brief)
@@ -42,6 +42,12 @@ function init(projectArg) {
     for (const file of readdirSync(import.meta.dirname).filter((f) => f.endsWith('.mjs'))) {
       copyFileSync(join(import.meta.dirname, file), join(target, file))
     }
+  }
+  // line.mjs --agents local reads these; the app's own agents/ sits next to bin/, so a project's copy sits next to .crew/bin/
+  const agents = join(import.meta.dirname, '..', 'agents')
+  if (existsSync(agents) && resolve(agents) !== resolve(target, '..', 'agents')) {
+    mkdirSync(join(crewDir(main), 'agents'), { recursive: true })
+    for (const file of readdirSync(agents).filter((f) => f.endsWith('.json'))) copyFileSync(join(agents, file), join(crewDir(main), 'agents', file))
   }
   for (const dir of ['briefs', 'evidence']) mkdirSync(join(crewDir(main), dir), { recursive: true })
 

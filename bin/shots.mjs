@@ -9,12 +9,9 @@
 // config.dev.command on a free port, waits for config.dev.readyPath, shoots, then kills the server's whole process group.
 // Writes .crew/evidence/<lane>/before-<page>.png, after-<page>.png, compare-<page>.png and shots.json
 // (page sizes, sideways overflow, console errors, failed steps). Needs playwright-core and Chrome or Chromium.
-import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
-import { evidenceDir, fail, freePort, git, gitOk, laneFromArgs, listLanes, loadConfig, mainRoot, readBrief, splitCommands } from './lib.mjs'
+import { evidenceDir, fail, git, gitOk, laneFromArgs, launchBrowser, listLanes, loadConfig, loadPlaywright, mainRoot, performStep, readBrief, startServer, stopAllServers, stopServer } from './lib.mjs'
 
 const args = process.argv.slice(2)
 const flagValues = (flag) => args.flatMap((a, i) => (a === flag && args[i + 1] ? [args[i + 1]] : []))
@@ -30,7 +27,6 @@ const lane = listLanes(main).find((l) => l.name === name)
 if (!lane) fail(`no lane ${name}. Make it with: node .crew/bin/lane.mjs ${name}`)
 const brief = readBrief(main, name)
 const out = evidenceDir(main, name)
-const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
 
 const wanted = flagValues('--page').length ? flagValues('--page') : brief?.pages.length ? brief.pages : (config.pages ?? []).map((p) => p.name)
 const pages = wanted.map((pageName) => {
@@ -50,8 +46,7 @@ const labels = {
 }
 const caption = brief ? `${name}: ${brief.title}` : name
 
-const chromium = await loadPlaywright()
-const servers = new Set()
+const chromium = await loadPlaywright(main)
 const borrowed = []
 let tree
 let browser
@@ -66,7 +61,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
 
 try {
   mkdirSync(out, { recursive: true })
-  browser = await launchBrowser()
+  browser = await launchBrowser(chromium)
   const saved = existsSync(join(out, 'shots.json')) ? JSON.parse(readFileSync(join(out, 'shots.json'), 'utf8')) : {}
   const record = { ...saved, lane: name, title: brief?.title ?? name, mainBranch, base: baseRef, head: headRef, pages: saved.pages ?? {} }
   const written = []
@@ -97,33 +92,6 @@ try {
 }
 process.exit(exitCode)
 
-async function loadPlaywright() {
-  for (const from of [join(main, 'package.json'), import.meta.filename]) {
-    let path
-    try {
-      path = createRequire(from).resolve('playwright-core')
-    } catch {
-      continue
-    }
-    const module = await import(pathToFileURL(path).href)
-    return module.chromium ?? module.default.chromium
-  }
-  return fail('playwright-core was not found in the project or in this app. Install it in the project with:\n  npm install --save-dev playwright-core')
-}
-
-// The real Chrome renders like the owner's browser; the bundled Chromium is the fallback.
-async function launchBrowser() {
-  try {
-    return await chromium.launch({ channel: 'chrome' })
-  } catch {
-    try {
-      return await chromium.launch()
-    } catch (error) {
-      throw new Error(`no browser could start (${String(error.message).split('\n')[0]}). Install Chrome, or run: npx playwright-core install chromium`)
-    }
-  }
-}
-
 // A worktree of the lane's merge base. Its node_modules is a link to the lane's own, removed before the worktree is.
 function beforeTree(ref) {
   const parent = join(main, '.crew/tmp')
@@ -144,7 +112,7 @@ function beforeTree(ref) {
 }
 
 async function cleanup() {
-  for (const child of [...servers]) await stopServer(child)
+  await stopAllServers()
   for (const at of borrowed.splice(0)) {
     try {
       unlinkSync(at)
@@ -161,7 +129,7 @@ async function cleanup() {
 }
 
 async function shootKind(kind, root, record, written) {
-  const server = await startServer(root, kind)
+  const server = await startServer(config, root, kind)
   try {
     for (const spec of pages) {
       const result = await shootPage(server.url, spec, kind)
@@ -173,48 +141,6 @@ async function shootKind(kind, root, record, written) {
   } finally {
     await stopServer(server.child)
   }
-}
-
-async function startServer(cwd, kind) {
-  const port = await freePort()
-  const [command, ...rest] = splitCommands(String(config.dev?.command ?? '').replaceAll('{port}', String(port)))[0] ?? []
-  if (!command) throw new Error('config.dev.command is empty. Set it in .crew/config.json.')
-  const child = spawn(command, rest, { cwd, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, PORT: String(port) } })
-  servers.add(child)
-  let output = ''
-  let ended = null
-  for (const stream of [child.stdout, child.stderr]) stream.on('data', (d) => (output = (output + d).slice(-3000)))
-  child.on('error', (error) => (ended = `could not start: ${error.message}`))
-  child.on('exit', (code, signal) => (ended = `exited early (${signal ?? `code ${code}`})`))
-
-  const url = `http://localhost:${port}`
-  const readyPath = config.dev?.readyPath ?? '/'
-  const deadline = Date.now() + (config.dev?.readyTimeoutMs ?? 30000)
-  while (Date.now() < deadline) {
-    if (ended) break
-    const answer = await fetch(url + readyPath, { signal: AbortSignal.timeout(1500) }).catch(() => null)
-    if (answer && answer.status < 500) return { url, child }
-    await sleep(250)
-  }
-  await stopServer(child)
-  throw new Error(`the ${kind} dev server (${command} ${rest.join(' ')}) ${ended ?? 'did not answer in time'} in ${cwd}\n${output.trim()}`)
-}
-
-// The dev command may be npm or a shell wrapper around the real server, so the whole group gets the signal.
-async function stopServer(child) {
-  if (!servers.has(child)) return
-  servers.delete(child)
-  const gone = new Promise((done) => (child.exitCode !== null || child.signalCode ? done() : child.once('exit', done)))
-  const signalGroup = (signal) => {
-    try {
-      process.kill(-child.pid, signal)
-    } catch {
-      // the group is already gone
-    }
-  }
-  signalGroup('SIGTERM')
-  await Promise.race([gone, sleep(2000)])
-  signalGroup('SIGKILL')
 }
 
 async function shootPage(base, spec, kind) {
@@ -235,7 +161,7 @@ async function shootPage(base, spec, kind) {
   try {
     await page.goto(base + spec.path, { waitUntil: 'load', timeout: 30000 })
     await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => undefined)
-    for (const step of spec.steps ?? []) await runStep(page, step, stepErrors)
+    for (const step of spec.steps ?? []) await runStep(page, step, stepErrors, base)
     const metrics = await page.evaluate(() => ({ pageWidth: document.documentElement.scrollWidth, screenWidth: window.innerWidth, pageHeight: document.documentElement.scrollHeight }))
     const file = join(out, `${kind}-${spec.name}.png`)
     await page.screenshot({ path: file, fullPage: true })
@@ -246,14 +172,9 @@ async function shootPage(base, spec, kind) {
 }
 
 // A step that fails (a button the lane has not added yet) is recorded and the shot is still taken.
-async function runStep(page, step, stepErrors) {
+async function runStep(page, step, stepErrors, base) {
   try {
-    if (step.click) await page.locator(step.click).first().click({ timeout: 5000 })
-    else if (step.fill) await page.locator(step.fill).first().fill(step.text ?? '', { timeout: 5000 })
-    else if (step.press) await page.keyboard.press(step.press)
-    else if (step.wait) await page.waitForTimeout(Number(step.wait))
-    else throw new Error(`unknown step ${JSON.stringify(step)}`)
-    await page.waitForTimeout(300)
+    await performStep(page, step, { base })
   } catch (error) {
     stepErrors.push(`step ${JSON.stringify(step)} failed: ${String(error.message).split('\n')[0]}`)
   }
