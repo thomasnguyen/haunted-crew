@@ -1,0 +1,84 @@
+/* The README loops' look: PartySim's plum night, warm orange, lavender and gold. */
+@font-face { font-family: Fredoka; font-weight: 600; src: url(fonts/fredoka-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Nunito; font-weight: 200 1000; src: url(fonts/nunito-latin-wght-normal.woff2) format('woff2'); }
+
+:root {
+  --night: #2a1526; --night-deep: #1c0f1a; --orange: #ff8a3d; --orange-deep: #e2612a;
+  --lav: #cfbaff; --gold: #ffc93f; --ink: #fff4ea; --muted: #cbb4c6;
+  --glass: rgba(255, 240, 250, 0.065); --glass-line: rgba(255, 230, 245, 0.14);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1320px; height: 720px; overflow: hidden; }
+body {
+  font-family: Nunito, sans-serif; color: var(--ink);
+  background: radial-gradient(120% 90% at 50% 0%, #3a1c34 0%, var(--night) 45%, var(--night-deep) 100%);
+  position: relative;
+}
+.mono { font-family: ui-monospace, Menlo, monospace; }
+
+/* the step rail */
+.rail { position: absolute; left: 70px; right: 70px; top: 26px; height: 112px; }
+.rail__track, .rail__fill { position: absolute; top: 30px; height: 4px; border-radius: 2px; }
+.rail__track { background: rgba(255, 230, 245, 0.14); }
+.rail__fill { background: linear-gradient(90deg, var(--orange-deep), var(--orange)); transform-origin: 0 50%; }
+.node { position: absolute; top: 0; width: 160px; margin-left: -80px; text-align: center; }
+.node__dot {
+  width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; overflow: hidden;
+  background: #3b2036; box-shadow: 0 0 0 3px rgba(255, 230, 245, 0.16);
+  display: grid; place-items: center; will-change: transform;
+}
+.node__dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.node__ring { position: absolute; left: 50%; top: -6px; width: 76px; height: 76px; margin-left: -38px; border-radius: 50%; box-shadow: 0 0 0 4px var(--gold), 0 0 26px 4px rgba(255, 201, 63, 0.35); }
+.node__label { margin-top: 10px; font-weight: 800; font-size: 22px; letter-spacing: 0.01em; white-space: nowrap; }
+
+/* a scene: one step of the line */
+.scene { position: absolute; left: 0; top: 0; width: 1320px; height: 720px; opacity: 0; }
+.who { position: absolute; left: 60px; top: 196px; width: 300px; text-align: center; }
+.who__pic { width: 252px; height: 252px; margin: 0 auto; border-radius: 50%; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 5px rgba(255, 240, 250, 0.1); }
+.who__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.who__name { margin-top: 20px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 44px; line-height: 1; }
+.who__role { margin-top: 10px; font-size: 25px; font-weight: 700; color: var(--lav); line-height: 1.2; }
+.glyph { width: 100%; height: 100%; display: grid; place-items: center; }
+
+.panel {
+  position: absolute; left: 400px; top: 176px; width: 860px; height: 512px;
+  background: var(--glass); border: 1.5px solid var(--glass-line); border-radius: 30px; padding: 32px 38px;
+}
+.kicker { font-weight: 800; font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+.kicker .mono { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--muted); }
+.big { font-size: 38px; font-weight: 800; line-height: 1.28; }
+.text { font-size: 25px; font-weight: 600; line-height: 1.38; }
+.dim { color: var(--muted); }
+.bubble { display: inline-block; padding: 12px 22px; border-radius: 22px; font-size: 25px; font-weight: 800; }
+.bubble--drac { background: #4a2443; border: 1.5px solid #6e3a63; border-bottom-left-radius: 6px; }
+.bubble--you { background: var(--orange-deep); color: #fff; border-bottom-right-radius: 6px; }
+.done { list-style: none; }
+.done li { position: relative; padding-left: 34px; font-size: 23px; font-weight: 600; line-height: 1.36; margin-top: 12px; }
+.done li::before { content: ''; position: absolute; left: 4px; top: 10px; width: 14px; height: 14px; border-radius: 4px; border: 3px solid var(--lav); }
+.code { margin-top: 12px; border-radius: 16px; background: rgba(10, 4, 10, 0.55); padding: 14px 18px; font-size: 20px; line-height: 1.6; white-space: pre; }
+.code .file { font-family: Nunito, sans-serif; font-weight: 800; color: var(--gold); font-size: 19px; }
+.code .add { color: #b7f0a0; background: rgba(120, 200, 100, 0.12); display: block; margin: 0 -18px; padding: 0 18px; }
+.code .del { color: #ffb2a0; background: rgba(230, 100, 80, 0.14); display: block; margin: 0 -18px; padding: 0 18px; }
+.code .ctx { color: #b9a5b6; display: block; }
+.chips { display: flex; gap: 12px; flex-wrap: wrap; }
+.chip { padding: 8px 16px; border-radius: 999px; font-size: 20px; font-weight: 800; background: rgba(255, 240, 250, 0.09); border: 1.5px solid var(--glass-line); }
+.chip--ok { color: #c9f5b4; border-color: rgba(160, 230, 130, 0.4); }
+.chip--gold { color: var(--gold); border-color: rgba(255, 201, 63, 0.45); }
+.stamp {
+  display: inline-block; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 74px; line-height: 1;
+  padding: 10px 30px 6px; border-radius: 18px; border: 6px solid currentColor; letter-spacing: 0.04em;
+}
+.stamp--pass { color: var(--gold); }
+.stamp--fail { color: var(--orange); }
+.verdicts { list-style: none; }
+.verdicts li { font-size: 23px; font-weight: 700; margin-top: 8px; }
+.verdicts b { display: inline-block; width: 84px; font-weight: 900; }
+.v-pass b { color: var(--gold); }
+.v-fail b { color: var(--orange); }
+.quote { border-left: 5px solid var(--lav); padding-left: 18px; font-size: 24px; font-weight: 600; line-height: 1.4; }
+.quote cite { display: block; margin-top: 6px; font-style: normal; font-size: 19px; color: var(--muted); font-weight: 700; }
+.crop { position: relative; overflow: hidden; border-radius: 18px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
+.crop img { position: absolute; transform-origin: 0 0; }
+.crop__label { font-size: 22px; font-weight: 900; margin-bottom: 10px; }
+.hl { position: absolute; border-radius: 999px; box-shadow: 0 0 0 4px var(--gold), 0 0 22px 6px rgba(255, 201, 63, 0.5); }
+.wordmark { font-family: Fredoka, sans-serif; font-weight: 600; }

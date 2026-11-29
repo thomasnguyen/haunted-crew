@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- GitHub social preview (640x320 css, rendered 2x = 1280x640). Everything that must read stays 40 css px (80 px) inside the edges. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  .moon { left: 282px; top: 122px; width: 76px; height: 76px; }
+  .warm { position: absolute; left: 150px; top: 170px; width: 340px; height: 180px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 138, 61, 0.16), rgba(255, 138, 61, 0)); }
+  .ground.back { left: 20px; width: 600px; top: 238px; height: 200px; border-radius: 50%; }
+  .ground.front { left: -380px; width: 1400px; top: 276px; height: 320px; border-radius: 50%;
+    background: linear-gradient(180deg, #2e1626 0%, #1c0f1a 30%); z-index: 6;
+    box-shadow: 0 -1px 0 rgba(255, 190, 140, 0.14); }
+  .fog.f1 { left: 20px; top: 252px; width: 600px; height: 60px; z-index: 7; }
+  .text { position: absolute; left: 40px; right: 40px; top: 36px; text-align: center; z-index: 8; }
+  .wordmark { font-size: 50px; }
+  .hook { font-size: 21px; margin-top: 8px; }
+  .bust { --bob: 2px; }
+  .b-dracula { --s: 136px; left: 70px;  top: 154px; z-index: 1; --ph: 0deg; }
+  .b-frank   { --s: 146px; left: 148px; top: 142px; z-index: 3; --ph: 72deg; }
+  .b-reaper  { --s: 190px; left: 225px; top: 100px; z-index: 5; --ph: 144deg; }
+  .b-zombie  { --s: 146px; left: 350px; top: 142px; z-index: 4; --ph: 216deg; }
+  .b-raven   { --s: 126px; left: 448px; top: 165px; z-index: 2; --ph: 288deg; }
+  .b-raven img { scale: -1 1; }
+</style></head>
+<body><div class="stage">
+  <div class="stars" data-n="40" data-maxy="60"></div>
+  <div class="moon"><div class="halo"></div><div class="disc"></div></div>
+  <div class="warm"></div>
+  <div class="ground back"></div>
+  <div class="bust b-dracula"><div class="shadow"></div><img src="art/dracula.png" alt=""></div>
+  <div class="bust b-frank"><div class="shadow"></div><img src="art/frankenstein.png" alt=""></div>
+  <div class="bust b-reaper"><div class="shadow"></div><img src="art/reaper.png" alt=""></div>
+  <div class="bust b-zombie"><div class="shadow"></div><img src="art/zombie.png" alt=""></div>
+  <div class="bust b-raven"><div class="shadow"></div><img src="art/raven.png" alt=""></div>
+  <div class="ground front"></div>
+  <div class="fog f1"></div>
+  <div class="text">
+    <div class="wordmark">The Haunted <em>Crew</em></div>
+    <div class="hook">The <b>Grim Reaper</b> reviews your pull requests.</div>
+  </div>
+</div><script src="brand.js"></script></body></html>

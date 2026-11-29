@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- README banner (880x320 css, rendered 2x): wordmark and hook on the left, the five busts in a row on a hill at the right, the Reaper centred and largest under the moon. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  .moon { left: 667px; top: 28px; width: 76px; height: 76px; }
+  .warm { position: absolute; left: 500px; top: 170px; width: 420px; height: 200px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 138, 61, 0.16), rgba(255, 138, 61, 0)); }
+  .ground.back { left: 360px; width: 760px; top: 246px; height: 220px; border-radius: 50%; }
+  .ground.front { left: 0; width: 1500px; top: 293px; height: 320px; border-radius: 50%;
+    background: linear-gradient(180deg, #2e1626 0%, #1c0f1a 30%); z-index: 6;
+    box-shadow: 0 -1px 0 rgba(255, 190, 140, 0.14); }
+  .fog.f1 { left: 360px; top: 266px; width: 580px; height: 64px; z-index: 7; --ph: 0deg; }
+  .fog.f2 { left: -60px; top: 272px; width: 520px; height: 80px; opacity: .55; --ph: 140deg; z-index: 7; }
+  .text { position: absolute; left: 48px; top: 58px; width: 380px; z-index: 8; }
+  .kicker { font-size: 13.5px; margin-bottom: 10px; }
+  .wordmark { font-size: 62px; }
+  .hook { font-size: 26.5px; margin-top: 18px; }
+  .bust { --bob: 2.5px; }
+  .b-raven   { --s: 124px; left: 382px; top: 184px; --ph: 288deg; z-index: 1; }
+  .b-dracula { --s: 140px; left: 452px; top: 170px; --ph: 0deg;   z-index: 2; }
+  .b-frank   { --s: 154px; left: 527px; top: 157px; --ph: 72deg;  z-index: 3; }
+  .b-reaper  { --s: 212px; left: 599px; top: 103px; --ph: 144deg; z-index: 5; --bob: 3px; }
+  .b-zombie  { --s: 154px; left: 738px; top: 157px; --ph: 216deg; z-index: 4; }
+</style></head>
+<body><div class="stage">
+  <div class="stars" data-n="46" data-maxy="70"></div>
+  <div class="moon"><div class="halo"></div><div class="disc"></div></div>
+  <div class="warm"></div>
+  <div class="ground back"></div>
+  <div class="bust b-dracula"><div class="shadow"></div><img src="art/dracula.png" alt=""></div>
+  <div class="bust b-frank"><div class="shadow"></div><img src="art/frankenstein.png" alt=""></div>
+  <div class="bust b-reaper"><div class="shadow"></div><img src="art/reaper.png" alt=""></div>
+  <div class="bust b-zombie"><div class="shadow"></div><img src="art/zombie.png" alt=""></div>
+  <div class="bust b-raven"><div class="shadow"></div><img src="art/raven.png" alt=""></div>
+  <div class="ground front"></div>
+  <div class="fog f1"></div>
+  <div class="fog f2"></div>
+  <div class="text">
+    <div class="kicker">A Kiro Crew app</div>
+    <div class="wordmark">The Haunted<br><em>Crew</em></div>
+    <div class="hook">The <b>Grim Reaper</b> reviews<br>your pull requests.</div>
+  </div>
+</div><script src="brand.js"></script></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- App icon proposal (256x256 css, rendered 2x = 512): the Reaper bust under the moon on the banner's night, full bleed so the dashboard's own rounding crops it cleanly. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  .stage { background:
+    radial-gradient(90% 80% at 50% 20%, #4a2340 0%, rgba(74, 35, 64, 0) 70%),
+    linear-gradient(180deg, #2a1526 0%, #1c0f1a 100%); }
+  .moon { left: 128px; top: 22px; width: 92px; height: 92px; }
+  .moon .halo { inset: -60%; }
+  .ground.front { left: -200px; width: 656px; top: 222px; height: 300px; border-radius: 50%;
+    background: linear-gradient(180deg, #2e1626 0%, #1c0f1a 30%); z-index: 6;
+    box-shadow: 0 -1px 0 rgba(255, 190, 140, 0.16); }
+  .fog.f1 { left: -20px; top: 200px; width: 296px; height: 50px; z-index: 7; }
+  .b-reaper { --s: 252px; left: 6px; top: 6px; z-index: 5; }
+</style></head>
+<body><div class="stage">
+  <div class="stars" data-n="14" data-maxy="45"></div>
+  <div class="moon"><div class="halo"></div><div class="disc"></div></div>
+  <div class="bust b-reaper"><div class="shadow"></div><img src="art/reaper.png" alt=""></div>
+  <div class="ground front"></div>
+  <div class="fog f1"></div>
+</div><script src="brand.js"></script></body></html>

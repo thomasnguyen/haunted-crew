@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- The README's Zombie loop: the recorded phone walk (docs/run/zombie/zombie.webm) in a simple phone frame. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Haunted Crew: the Zombie's phone walk</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 300px; height: 620px; overflow: hidden; background: #1c0f1a; }
+  .phone {
+    position: absolute; left: 8px; top: 8px; width: 284px; height: 604px; border-radius: 42px;
+    background: #2a1526; box-shadow: inset 0 0 0 2px rgba(207, 186, 255, 0.35); padding: 10px;
+  }
+  .screen { position: relative; width: 264px; height: 584px; border-radius: 33px; overflow: hidden; background: #fff8ee; }
+  video { position: absolute; left: 0; top: -6px; width: 264px; height: 571px; transform: scale(1.0); transform-origin: 0 0; }
+  /* 390x844 scaled to 264 wide is 571 tall; the screen shows it with a little room above and below */
+  .screen video { top: 6px; }
+</style>
+</head>
+<body>
+<div class="phone"><div class="screen">
+  <video id="still" src="../../../run/zombie/zombie.webm" muted playsinline preload="auto"></video>
+  <video id="walk" src="../../../run/zombie/zombie.webm" muted playsinline preload="auto"></video>
+</div></div>
+<script>
+  // hold the open page, play the walk at its own speed, hold the products, fade back to the open page.
+  // The recording's frame 0 is the browser before the 390x844 viewport applied, so the loop starts at 0.08 s.
+  const FIRST = 0.08, LAST = 2.0, HOLD_IN = 1.0, HOLD_OUT = 0.5, FADE = 0.5;
+  const CLIP = LAST - FIRST;
+  const D = HOLD_IN + CLIP + HOLD_OUT + FADE;
+  const walk = document.getElementById('walk');
+  const still = document.getElementById('still');
+  const seek = (v, t) => new Promise((res) => {
+    if (Math.abs(v.currentTime - t) < 1e-4 && v.readyState >= 2) return res();
+    v.addEventListener('seeked', () => res(), { once: true });
+    v.currentTime = t;
+  });
+  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  window.__duration = D;
+  window.__ready = async () => {
+    await Promise.all([walk, still].map((v) => (v.readyState >= 2 ? null : new Promise((r) => v.addEventListener('loadeddata', r, { once: true })))));
+    await seek(still, FIRST);
+  };
+  window.__render = async (tIn) => {
+    const t = ((tIn % D) + D) % D;
+    const vt = FIRST + Math.max(0, Math.min(CLIP, t - HOLD_IN));
+    await seek(walk, vt);
+    const f = Math.max(0, Math.min(1, (t - (HOLD_IN + CLIP + HOLD_OUT)) / FADE));
+    walk.style.opacity = String(1 - ease(f));
+  };
+  if (!new URLSearchParams(location.search).has('rec')) {
+    window.__ready().then(() => {
+      const t0 = performance.now();
+      const tick = async () => { await window.__render((performance.now() - t0) / 1000); requestAnimationFrame(tick); };
+      tick();
+    });
+  }
+</script>
+</body>
+</html>

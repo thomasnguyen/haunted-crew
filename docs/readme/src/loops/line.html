@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- The README's hero loop: one real change (lane tart-sold-out-tag, recorded 2026-11-25) going down the line. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Haunted Crew: one change down the line</title>
+<link rel="stylesheet" href="loop.css">
+<style>
+  .you { width: 100%; height: 100%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #ffb070, var(--orange-deep)); color: #fff; font-family: Fredoka, sans-serif; font-weight: 600; }
+  .who__pic .you { font-size: 84px; }
+  .node__dot .you { font-size: 21px; }
+  .shots { background: radial-gradient(circle at 35% 30%, #5a3a72, #2f1a3d); }
+  .crops { display: flex; gap: 48px; margin-top: 16px; justify-content: center; }
+  .prcard { margin-top: 14px; border-radius: 20px; background: rgba(10, 4, 10, 0.45); border: 1.5px solid var(--glass-line); padding: 22px 26px; }
+  .prcard__title { font-size: 27px; font-weight: 900; line-height: 1.3; }
+  .prcard__by { margin-top: 10px; font-size: 21px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+  .merge { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .merge__big { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 104px; color: var(--gold); line-height: 1; }
+</style>
+</head>
+<body>
+<script>
+  window.LOOP = {
+    duration: 14, seam: 0.5,
+    steps: [
+      { start: -0.5, end: 1.8 },  // you ask
+      { start: 1.8, end: 4.4 },   // Dracula: brief
+      { start: 4.4, end: 6.4 },   // Frankenstein: diff
+      { start: 6.4, end: 8.3 },   // shots: pictures
+      { start: 8.3, end: 10.5 },  // Grim Reaper: PASS
+      { start: 10.5, end: 12.3 }, // Ferryman: pull request
+      { start: 12.3, end: 13.5 }, // you merge
+    ],
+  };
+</script>
+
+<div class="rail">
+  <div class="rail__track"></div>
+  <div class="rail__fill"></div>
+  <div class="node"><div class="node__ring"></div><div class="node__dot"><div class="you">You</div></div><div class="node__label">Ask</div></div>
+  <div class="node"><div class="node__ring"></div><div class="node__dot"><img src="../../../../assets/avatars/dracula.png" alt=""></div><div class="node__label">Brief</div></div>
+  <div class="node"><div class="node__ring"></div><div class="node__dot"><img src="../../../../assets/avatars/frankenstein.png" alt=""></div><div class="node__label">Build</div></div>
+  <div class="node"><div class="node__ring"></div><div class="node__dot shots"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e9dcff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></div><div class="node__label">Pictures</div></div>
+  <div class="node"><div class="node__ring"></div><div class="node__dot"><img src="../../../../assets/avatars/reaper.png" alt=""></div><div class="node__label">Review</div></div>
+  <div class="node"><div class="node__ring"></div><div class="node__dot"><img src="ferryman.png" alt=""></div><div class="node__label">Pull request</div></div>
+  <div class="node"><div class="node__ring"></div><div class="node__dot"><div class="you">You</div></div><div class="node__label">Merge</div></div>
+</div>
+
+<!-- 0. the owner's request, as sent to Dracula -->
+<section class="scene">
+  <div class="who"><div class="who__pic" data-hop="0"><div class="you">You</div></div><div class="who__name">You</div><div class="who__role">send one request</div></div>
+  <div class="panel" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="kicker">Your request</div>
+    <p class="big" style="margin-top:18px">“The Moss Pistachio Tart is sold out every afternoon. Put a small ‘Sold out by 2 pm’ tag on its card so people stop asking.”</p>
+  </div>
+</section>
+
+<!-- 1. Dracula restates, asks, and writes the brief (dracula-turn-1.log, brief.md) -->
+<section class="scene">
+  <div class="who"><div class="who__pic" data-hop="0"><img src="../../../../assets/avatars/dracula.png" alt="Dracula"></div><div class="who__name">Dracula</div><div class="who__role">writes the brief</div></div>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="bubble bubble--drac" data-d="0.15">Shall I raise it?</span>
+      <span class="bubble bubble--you" data-d="0.55">Yes, raise it.</span>
+    </div>
+    <div class="kicker" style="margin-top:26px" data-d="0.85">Done when <span class="mono">· brief.md</span></div>
+    <ul class="done">
+      <li data-d="1.0">Home: the Moss Pistachio Tart card shows a small dark-brown pill reading “Sold out by 2 pm” with white text…</li>
+      <li data-d="1.15">Home-phone: the same pill shows on the tart card… and the page has no sideways scroll.</li>
+      <li data-d="1.3">Both pages: the Hollow Rye Loaf and Lantern Buns cards, the header, the hero and the footer look the same as before.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. Frankenstein builds it in its lane (diff.patch, check.log, frankenstein-1.log) -->
+<section class="scene">
+  <div class="who"><div class="who__pic" data-hop="0"><img src="../../../../assets/avatars/frankenstein.png" alt="Frankenstein"></div><div class="who__name">Frankenstein</div><div class="who__role">builds it in its own worktree</div></div>
+  <div class="panel">
+    <div class="kicker">The change <span class="mono">· diff.patch</span></div>
+<div class="code mono" data-d="0.15"><span class="file">index.html</span>
+<span class="ctx">  &lt;div class="card-art art-tart" …&gt;&lt;/div&gt;</span><span class="add">+ &lt;span class="tag" …&gt;Sold out by 2 pm&lt;/span&gt;</span><span class="ctx">  &lt;h3&gt;Moss Pistachio Tart&lt;/h3&gt;</span>
+<span class="file">style.css</span>
+<span class="ctx">  .price { font: 700 1.1rem system-ui, sans-serif; … }</span><span class="add">+ .tag { … background: var(--accent-dark); color: #fff; … }</span></div>
+    <div class="chips" style="margin-top:20px">
+      <span class="chip chip--ok" data-d="0.7">check: build ok, exit 0</span>
+      <span class="chip" data-d="0.85">commit 82bc35b on crew/tart-sold-out-tag</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3. shots.mjs: the same page before and after (compare-home.png, cropped to the tart card) -->
+<section class="scene">
+  <div class="who"><div class="who__pic shots" data-hop="0"><div class="glyph"><svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#e9dcff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></div></div><div class="who__name">shots</div><div class="who__role">before and after pictures, a script</div></div>
+  <div class="panel" style="padding-top:28px">
+    <div class="kicker">The same page, twice <span class="mono">· compare-home.png</span></div>
+    <div class="crops">
+      <div data-d="0.1">
+        <div class="crop__label dim">before · main</div>
+        <div class="crop" style="width:340px;height:372px"><img src="../../../run/lanes/tart-sold-out-tag/compare-home.png" alt="" style="width:3276px;left:-1006px;top:-756px"></div>
+      </div>
+      <div data-d="0.35">
+        <div class="crop__label" style="color:var(--gold)">after · crew/tart-sold-out-tag</div>
+        <div class="crop" style="width:340px;height:372px"><img src="../../../run/lanes/tart-sold-out-tag/compare-home.png" alt="" style="width:3276px;left:-2623px;top:-756px">
+          <div class="hl" data-pop="0.8" style="left:20px;top:174px;width:150px;height:30px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. the Grim Reaper's verdict (review.md) -->
+<section class="scene">
+  <div class="who"><div class="who__pic" data-hop="0"><img src="../../../../assets/avatars/reaper.png" alt="Grim Reaper"></div><div class="who__name">Grim Reaper</div><div class="who__role">PASS or FAIL per Done-when line</div></div>
+  <div class="panel">
+    <div class="kicker">The verdict <span class="mono">· review.md</span></div>
+    <div style="display:flex;align-items:center;gap:44px;margin-top:22px">
+      <span class="stamp stamp--pass" data-stamp="0.35">PASS</span>
+      <ul class="verdicts v-pass">
+        <li data-d="0.7"><b>PASS</b>Home</li>
+        <li data-d="0.82"><b>PASS</b>Home-phone</li>
+        <li data-d="0.94"><b>PASS</b>Both pages</li>
+      </ul>
+    </div>
+    <blockquote class="quote" style="margin-top:30px" data-d="1.1">“The after side shows a dark-brown pill with white ‘Sold out by 2 pm’ text under the green tart picture and above the ‘Moss Pistachio Tart’ title. The before side has no pill.”<cite>on compare-home.png</cite></blockquote>
+  </div>
+</section>
+
+<!-- 5. the Ferryman's pull request body (pr.md, a dry run: nothing was pushed) -->
+<section class="scene">
+  <div class="who"><div class="who__pic" data-hop="0"><img src="ferryman.png" alt="Ferryman"></div><div class="who__name">Ferryman</div><div class="who__role">opens the pull request, never merges</div></div>
+  <div class="panel">
+    <div class="kicker">Pull request <span class="mono">· pr.md</span></div>
+    <div class="prcard" data-d="0.1">
+      <div class="prcard__title">tart-sold-out-tag: the Moss Pistachio Tart card carries a small “Sold out by 2 pm” tag</div>
+      <div class="prcard__by">Opened by the Ferryman of The Haunted Crew. Built by Frankenstein, reviewed by the Grim Reaper. The owner merges.</div>
+    </div>
+    <div style="display:flex;gap:22px;align-items:center;margin-top:20px" data-d="0.4">
+      <span class="chip chip--gold">Review: PASS</span>
+      <img src="../../../run/lanes/tart-sold-out-tag/compare-home.png" alt="" style="height:190px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.4)">
+    </div>
+  </div>
+</section>
+
+<!-- 6. the owner merges -->
+<section class="scene">
+  <div class="who"><div class="who__pic" data-hop="0"><div class="you">You</div></div><div class="who__name">You</div><div class="who__role">read it, then merge</div></div>
+  <div class="panel">
+    <div class="merge">
+      <div class="merge__big" data-pop="0.15">You merge.</div>
+      <p class="text dim" style="margin-top:22px" data-d="0.35">A pass becomes a pull request that you merge.</p>
+    </div>
+  </div>
+</section>
+
+<script src="engine.js"></script>
+</body>
+</html>
