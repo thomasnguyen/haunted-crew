@@ -1,0 +1,21 @@
+diff --git a/index.html b/index.html
+index ae037d4..57e8f4b 100644
+--- a/index.html
++++ b/index.html
+@@ -10,6 +10,7 @@
+   <header>
+     <h1>Marrow Street Book Club</h1>
+     <p class="lede">One made-up book a month, read slowly, argued about kindly.</p>
++    <p class="badge">Next meeting: Thursday 4 December</p>
+   </header>
+   <main>
+     <section>
+diff --git a/style.css b/style.css
+index c7d9162..b2bc1d4 100644
+--- a/style.css
++++ b/style.css
+@@ -7,3 +7,4 @@ h1 { margin: 0; font-size: 2.6rem; }
+ main { max-width: 40rem; margin: 0 auto; padding: 2rem 1.5rem; }
+ .button { display: inline-block; padding: 0.7rem 1.4rem; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; }
+ footer { text-align: center; padding: 2rem; color: #6d5d55; font-size: 0.9rem; }
++.badge { display: inline-block; margin: 0; padding: 0.3rem 0.9rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.85rem; }

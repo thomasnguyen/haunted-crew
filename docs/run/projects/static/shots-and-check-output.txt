@@ -1,0 +1,13 @@
+/private/tmp/hc-test/static-site/.crew/evidence/date-badge/before-home.png
+/private/tmp/hc-test/static-site/.crew/evidence/date-badge/before-home-phone.png
+/private/tmp/hc-test/static-site/.crew/evidence/date-badge/after-home.png
+/private/tmp/hc-test/static-site/.crew/evidence/date-badge/after-home-phone.png
+/private/tmp/hc-test/static-site/.crew/evidence/date-badge/compare-home.png
+/private/tmp/hc-test/static-site/.crew/evidence/date-badge/compare-home-phone.png
+/private/tmp/hc-test/static-site/.crew/evidence/date-badge/shots.json
+exit 0
+no check: the project has no build, lint or test script
+exit 0
+
+check passed: /private/tmp/hc-test/static-site/.crew/evidence/date-badge/check.log
+exit 0

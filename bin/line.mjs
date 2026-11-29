@@ -13,6 +13,8 @@
 //   --agents local copies this app's agents/*.json to <project>/.kiro/agents/haunted-<name>.json (kept out of git
 //   through .git/info/exclude) and uses those, so a project copy wins over the global one with the same name.
 // kiro-cli is $KIRO_CLI, else kiro-cli on PATH, else ~/.local/bin/kiro-cli. One agent call may take 25 minutes at most.
+// The model of each call: --model, else "model" in .crew/config.json (one id for both, or
+// { "frankenstein": "<id>", "grim-reaper": "<id>" }), else none is passed and the agent uses the model in its agents/*.json.
 // Before each Grim Reaper call the lane's diff against main is saved as .crew/evidence/<lane>/diff.patch (and the changed
 // file names as files.txt), because the Reaper's shell may not run git; it reads the files instead.
 // A lane that already has a review.md starting with FAIL is not built again: round 1 sends Frankenstein the same "fix only
@@ -21,16 +23,15 @@
 // output is kept in frankenstein-<round>.log and reaper-<round>.log next to it.
 import { spawnSync } from 'node:child_process'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
 import { join, relative } from 'node:path'
-import { assertLaneName, evidenceDir, fail, git, laneDir, laneStatuses, listLanes, loadConfig, projectRoot, readBrief } from './lib.mjs'
+import { assertLaneName, evidenceDir, fail, findKiroCli, git, laneDir, laneStatuses, listLanes, loadConfig, projectRoot, readBrief } from './lib.mjs'
 
 const USAGE = `usage: node .crew/bin/line.mjs <brief> [--rounds 2] [--model <id>] [--open] [--agents crew|local]
        node .crew/bin/line.mjs --next [--rounds 2] [--model <id>] [--open] [--agents crew|local]
   <brief>     the name of a brief in .crew/briefs/ (see: node .crew/bin/haunt.mjs status)
   --next      the first brief whose status is ready
   --rounds N  how many times Frankenstein may build, default 2. 0 is a rehearsal with no agents.
-  --model ID  the model both agents use (kiro-cli --model)
+  --model ID  the model both agents use (kiro-cli --model); wins over "model" in .crew/config.json
   --open      let the Ferryman open a pull request (default: preview files only)
   --agents    crew: the agents Kiro Crew installed (default, named haunted-<name>). local: copies of this app's agents in <project>/.kiro/agents/, same names`
 
@@ -65,6 +66,10 @@ const evidence = evidenceDir(main, name)
 mkdirSync(evidence, { recursive: true })
 const logFile = join(evidence, 'line.log')
 const say = (text) => console.log(`line: ${text}`)
+const models = Object.fromEntries(['frankenstein', 'grim-reaper'].map((who) => [who, modelOf(who)]))
+const modelLine = `models: ${Object.entries(models).map(([who, m]) => `${who} ${m.id ?? 'agent default'} (${m.from})`).join(', ')}${rounds === 0 ? ', not called in a rehearsal' : ''}`
+say(modelLine)
+record(modelLine, 0)
 
 if (agentsMode === 'local' && rounds > 0) copyLocalAgents()
 
@@ -133,13 +138,13 @@ process.exit(rounds === 0 ? (failedStep ? 1 : 0) : verdict === 'PASS' && !ferryF
 
 // One step: run it in the main checkout, log it, show the end of its output when a script failed.
 // `shown` is how the command is written in the log; `command` and `argv` are what really runs.
-function run(shown, command, argv, { output, timeout } = {}) {
+function run(shown, command, argv, { output, timeout } = {}, note = '') {
   const started = Date.now()
   const result = spawnSync(command, argv, { cwd: main, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, ...(timeout ? { timeout } : {}) })
   const text = `${result.stdout ?? ''}${result.stderr ?? ''}${result.error ? `could not run ${command}: ${result.error.message}\n` : ''}`
   const code = result.status ?? 1
   if (output) writeFileSync(output, text)
-  record(shown.join(' '), code, started, result.signal ? `, ${result.signal}` : '')
+  record(shown.join(' '), code, started, `${result.signal ? `, ${result.signal}` : ''}${note}`)
   if (code !== 0) {
     say(`${shown[0] === 'node' ? shown[1] : shown[0]} exited ${code}`)
     if (!output) process.stdout.write(text.split('\n').slice(-16).join('\n'))
@@ -188,16 +193,21 @@ function stop(reason) {
 // kiro-cli chat, one prompt, no questions asked back. The agent's write scope comes from its permissions.rules.
 function agent(who, logName, prompt) {
   const cli = findKiroCli()
-  const argv = ['chat', '--no-interactive', '--trust-all-tools', '--agent', `haunted-${who}`, ...(model ? ['--model', model] : []), prompt]
+  const { id, from } = models[who]
+  const argv = ['chat', '--no-interactive', '--trust-all-tools', '--agent', `haunted-${who}`, ...(id ? ['--model', id] : []), prompt]
   const shown = ['kiro-cli', ...argv.slice(0, -1), JSON.stringify(prompt.length > 70 ? `${prompt.slice(0, 70)}...` : prompt)]
-  say(`${who}, ${logName.replace('.log', '')}`)
-  return run(shown, cli, argv, { output: join(evidence, logName), timeout: AGENT_TIMEOUT_MS })
+  say(`${who}, ${logName.replace('.log', '')}, model ${id ?? 'agent default'} (${from})`)
+  return run(shown, cli, argv, { output: join(evidence, logName), timeout: AGENT_TIMEOUT_MS }, `, model ${id ?? 'agent default'} (${from})`)
 }
 
-function findKiroCli() {
-  if (process.env.KIRO_CLI) return process.env.KIRO_CLI
-  for (const dir of (process.env.PATH ?? '').split(':')) if (dir && existsSync(join(dir, 'kiro-cli'))) return join(dir, 'kiro-cli')
-  return join(homedir(), '.local/bin/kiro-cli')
+// The id passed to kiro-cli, or none; `from` says where the choice came from, for the log.
+function modelOf(who) {
+  if (model) return { id: model, from: '--model' }
+  const set = loadConfig(main).model
+  const id = typeof set === 'string' ? set : set?.[who]
+  if (id) return { id, from: 'config.json' }
+  const own = readJson(join(import.meta.dirname, '..', 'agents', `${who}.json`))?.model
+  return { id: null, from: own ? `agents/${who}.json says ${own}` : 'kiro-cli default' }
 }
 
 // review.md line 1 is the verdict. A review written before this reaper call began is an old one, so it does not count.

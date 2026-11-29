@@ -1,0 +1,33 @@
+{
+  "mainBranch": "main",
+  "dev": {
+    "command": "npm run dev -- -p {port}",
+    "readyPath": "/",
+    "readyTimeoutMs": 120000
+  },
+  "check": "npm run build",
+  "pages": [
+    {
+      "name": "home",
+      "path": "/",
+      "size": "1440x900"
+    },
+    {
+      "name": "home-phone",
+      "path": "/",
+      "phone": true
+    }
+  ],
+  "zombie": {
+    "steps": [
+      {
+        "say": "open the page",
+        "goto": "/"
+      }
+    ]
+  },
+  "pr": {
+    "remote": "origin",
+    "picturesBranch": "crew-shots"
+  }
+}

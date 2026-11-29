@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+ui/.vite/
+ui/node_modules/.vite/

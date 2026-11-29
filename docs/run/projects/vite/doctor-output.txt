@@ -1,0 +1,22 @@
+ok       node 25.9.0
+ok       git repository, branch main, nothing uncommitted
+ok       config: main branch main, 2 pages (home, home-phone), each agent's own model
+warning  config: no liveUrl. Only zombie.mjs needs it (or run it with --local)
+         fix: edit .crew/config.json: set "liveUrl": "https://<your site>/"
+ok       playwright-core 1.65.1 (.crew/node_modules/playwright-core)
+ok       browser 158.0.8127.38 (Chrome if installed, else the bundled Chromium)
+missing  kiro-cli: /usr/bin/false did not answer --version (exit 1). line.mjs calls the agents through it
+         fix: install kiro-cli and sign in (kiro-cli login), or set KIRO_CLI to its path
+ok       agents: all 5 found (haunted-dracula, haunted-frankenstein, haunted-grim-reaper, haunted-raven, haunted-zombie)
+ok       kirocrew found (only the schedule and the lanes page need it)
+ok       gh is logged in (only --open needs it)
+warning  no git remote "origin". Only --open needs one, on github.com
+         fix: git remote add origin https://github.com/<you>/<repo>.git
+ok       dev server answered / in 0.6s (npm run dev -- --port {port} --strictPort)
+ok       page home (/ at 1440x900): HTTP 200 in 0.2s
+ok       page home-phone (/ at 390x844): HTTP 200 in 0.2s
+ok       check passed in 0.5s (npm run build)
+
+12 ok, 1 missing, 2 warnings
+next: install kiro-cli and sign in (kiro-cli login), or set KIRO_CLI to its path
+exit 1

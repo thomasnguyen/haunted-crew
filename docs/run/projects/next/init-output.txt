@@ -1,0 +1,16 @@
+haunted-crew: ready in /private/tmp/hc-test/next-app
+  scripts   /private/tmp/hc-test/next-app/.crew/bin
+  skills    /private/tmp/hc-test/next-app/.crew/skills
+  config    /private/tmp/hc-test/next-app/.crew/config.json (new)
+Detected (edit .crew/config.json if any of this is wrong):
+  main branch  main (the local branch of that name)
+  dev          npm run dev -- -p {port} (Next.js: the "dev" script ("next dev"); npm, from package-lock.json)
+  check        npm run build (the "build" script)
+  pages        home at 1440x900 and home-phone at 390x844, both "/"
+playwright-core: not in the project, installing it into .crew/ (npm install --prefix .crew --no-audit --no-fund playwright-core)
+
+added 1 package in 215ms
+Next:
+  1. node .crew/bin/haunt.mjs doctor
+  2. write a brief in .crew/briefs/<name>.md (from .crew/skills/brief-writing/template.md, or ask Dracula)
+  3. node .crew/bin/line.mjs <name> --rounds 0 (a rehearsal: no agents, no credits), then without --rounds 0

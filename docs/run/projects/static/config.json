@@ -1,0 +1,33 @@
+{
+  "mainBranch": "main",
+  "dev": {
+    "command": "node {bin}/serve.mjs --port {port}",
+    "readyPath": "/",
+    "readyTimeoutMs": 30000
+  },
+  "check": "node -e \"console.log('no check: the project has no build, lint or test script')\"",
+  "pages": [
+    {
+      "name": "home",
+      "path": "/",
+      "size": "1440x900"
+    },
+    {
+      "name": "home-phone",
+      "path": "/",
+      "phone": true
+    }
+  ],
+  "zombie": {
+    "steps": [
+      {
+        "say": "open the page",
+        "goto": "/"
+      }
+    ]
+  },
+  "pr": {
+    "remote": "origin",
+    "picturesBranch": "crew-shots"
+  }
+}

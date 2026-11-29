@@ -11,10 +11,8 @@
 //   zombie    daily 9:15  command  zombie.mjs                  walks the live site on a phone (no credits)
 // Crew refuses --project-path on a command job, so the command jobs find the project from the script's own path.
 import { execFileSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
-import { homedir } from 'node:os'
 import { basename, join } from 'node:path'
-import { fail, projectRoot } from './lib.mjs'
+import { fail, findKirocrew, projectRoot } from './lib.mjs'
 
 const args = process.argv.slice(2)
 const apply = args.includes('--apply')
@@ -61,18 +59,21 @@ if (remove) removeJobs()
 else if (apply) applyJobs()
 else preview()
 
-function findKirocrew() {
-  for (const dir of (process.env.PATH ?? '').split(':')) if (dir && existsSync(join(dir, 'kirocrew'))) return join(dir, 'kirocrew')
-  const fallback = join(homedir(), '.local/bin/kirocrew')
-  return existsSync(fallback) ? fallback : null
-}
-
 // `cron list` has no --json, so the id and the "managed by:" key are read from its two lines per job.
 function listRegistered() {
   if (!kirocrew) return null
+  let text
+  try {
+    text = crew('cron', 'list')
+  } catch (error) {
+    const why = String(error.stderr || error.message).trim().split('\n')[0]
+    if (apply || remove) fail(`kirocrew cron list failed: ${why}. Is Kiro Crew running?`)
+    console.log(`kirocrew cron list failed (${why}), so these are only the commands:`)
+    return null
+  }
   const found = new Map()
   let id
-  for (const line of crew('cron', 'list').split('\n')) {
+  for (const line of text.split('\n')) {
     id = line.match(/^\s+\S+\s+([0-9a-f]{8})\s/)?.[1] ?? id
     const owner = line.match(/managed by: (\S+)/)?.[1]
     if (owner && id) found.set(owner, id)

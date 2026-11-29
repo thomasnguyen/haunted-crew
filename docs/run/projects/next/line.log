@@ -1,0 +1,5 @@
+2026-11-29T19:41:34.419Z  models: frankenstein agent default (agents/frankenstein.json says claude-sonnet-5.5), grim-reaper agent default (agents/grim-reaper.json says claude-sonnet-5.5), not called in a rehearsal  exit 0  0.0s
+2026-11-29T19:41:34.437Z  node .crew/bin/lane.mjs party-tagline  exit 0  0.2s
+2026-11-29T19:41:34.589Z  node .crew/bin/shots.mjs party-tagline --only before  exit 0  3.9s
+2026-11-29T19:41:38.505Z  node .crew/bin/check.mjs party-tagline  exit 0  3.2s
+2026-11-29T19:41:41.692Z  node .crew/bin/shots.mjs party-tagline  exit 0  7.3s

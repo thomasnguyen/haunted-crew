@@ -9,9 +9,9 @@
 // config.dev.command on a free port, waits for config.dev.readyPath, shoots, then kills the server's whole process group.
 // Writes .crew/evidence/<lane>/before-<page>.png, after-<page>.png, compare-<page>.png and shots.json
 // (page sizes, sideways overflow, console errors, failed steps). Needs playwright-core and Chrome or Chromium.
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { evidenceDir, fail, git, gitOk, laneFromArgs, launchBrowser, listLanes, loadConfig, loadPlaywright, mainRoot, performStep, readBrief, startServer, stopAllServers, stopServer } from './lib.mjs'
+import { addTempTree, evidenceDir, fail, git, laneFromArgs, launchBrowser, listLanes, loadConfig, loadPlaywright, mainRoot, performStep, readBrief, removeTempTree, startServer, stopAllServers, stopServer } from './lib.mjs'
 
 const args = process.argv.slice(2)
 const flagValues = (flag) => args.flatMap((a, i) => (a === flag && args[i + 1] ? [args[i + 1]] : []))
@@ -47,7 +47,6 @@ const labels = {
 const caption = brief ? `${name}: ${brief.title}` : name
 
 const chromium = await loadPlaywright(main)
-const borrowed = []
 let tree
 let browser
 let exitCode = 0
@@ -92,40 +91,16 @@ try {
 }
 process.exit(exitCode)
 
-// A worktree of the lane's merge base. Its node_modules is a link to the lane's own, removed before the worktree is.
+// A worktree of the lane's merge base, borrowing the main checkout's node_modules (else the lane's).
 function beforeTree(ref) {
-  const parent = join(main, '.crew/tmp')
-  mkdirSync(parent, { recursive: true })
-  tree = mkdtempSync(join(parent, 'shots-before-'))
-  rmSync(tree, { recursive: true })
-  git(main, 'worktree', 'add', '--detach', tree, ref)
-  for (const source of [join(main, 'node_modules'), join(lane.dir, 'node_modules')]) {
-    if (!existsSync(source)) continue
-    const at = join(tree, 'node_modules')
-    if (!existsSync(at)) {
-      symlinkSync(source, at)
-      borrowed.push(at)
-    }
-    break
-  }
-  return tree
+  tree = addTempTree(main, ref, 'shots-before-', [join(main, 'node_modules'), join(lane.dir, 'node_modules')])
+  return tree.dir
 }
 
 async function cleanup() {
   await stopAllServers()
-  for (const at of borrowed.splice(0)) {
-    try {
-      unlinkSync(at)
-    } catch {
-      // already gone
-    }
-  }
-  if (tree) {
-    gitOk(main, 'worktree', 'remove', '--force', tree)
-    rmSync(tree, { recursive: true, force: true })
-    gitOk(main, 'worktree', 'prune')
-    tree = undefined
-  }
+  removeTempTree(main, tree)
+  tree = undefined
 }
 
 async function shootKind(kind, root, record, written) {

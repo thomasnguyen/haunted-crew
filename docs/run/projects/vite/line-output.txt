@@ -1,0 +1,7 @@
+line: models: frankenstein agent default (agents/frankenstein.json says claude-sonnet-5.5), grim-reaper agent default (agents/grim-reaper.json says claude-sonnet-5.5), not called in a rehearsal
+lane      new-heading (branch crew/new-heading)
+rounds    0 of 0 builds used
+verdict   not judged (rehearsal, --rounds 0)
+pictures  2 in /private/tmp/hc-test/vite-app/.crew/evidence/new-heading: compare-home-phone.png, compare-home.png
+result    none (rehearsal)
+exit 0

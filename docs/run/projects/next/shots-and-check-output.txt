@@ -1,0 +1,13 @@
+/private/tmp/hc-test/next-app/.crew/evidence/party-tagline/before-home.png
+/private/tmp/hc-test/next-app/.crew/evidence/party-tagline/before-home-phone.png
+/private/tmp/hc-test/next-app/.crew/evidence/party-tagline/after-home.png
+/private/tmp/hc-test/next-app/.crew/evidence/party-tagline/after-home-phone.png
+/private/tmp/hc-test/next-app/.crew/evidence/party-tagline/compare-home.png
+/private/tmp/hc-test/next-app/.crew/evidence/party-tagline/compare-home-phone.png
+/private/tmp/hc-test/next-app/.crew/evidence/party-tagline/shots.json
+exit 0
+
+exit 0
+
+check passed: /private/tmp/hc-test/next-app/.crew/evidence/party-tagline/check.log
+exit 0

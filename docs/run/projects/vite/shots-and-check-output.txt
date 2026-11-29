@@ -1,0 +1,13 @@
+/private/tmp/hc-test/vite-app/.crew/evidence/new-heading/before-home.png
+/private/tmp/hc-test/vite-app/.crew/evidence/new-heading/before-home-phone.png
+/private/tmp/hc-test/vite-app/.crew/evidence/new-heading/after-home.png
+/private/tmp/hc-test/vite-app/.crew/evidence/new-heading/after-home-phone.png
+/private/tmp/hc-test/vite-app/.crew/evidence/new-heading/compare-home.png
+/private/tmp/hc-test/vite-app/.crew/evidence/new-heading/compare-home-phone.png
+/private/tmp/hc-test/vite-app/.crew/evidence/new-heading/shots.json
+exit 0
+✓ built in 54ms
+exit 0
+
+check passed: /private/tmp/hc-test/vite-app/.crew/evidence/new-heading/check.log
+exit 0

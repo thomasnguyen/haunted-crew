@@ -1,0 +1,16 @@
+haunted-crew: ready in /private/tmp/hc-test/static-site
+  scripts   /private/tmp/hc-test/static-site/.crew/bin
+  skills    /private/tmp/hc-test/static-site/.crew/skills
+  config    /private/tmp/hc-test/static-site/.crew/config.json (new)
+Detected (edit .crew/config.json if any of this is wrong):
+  main branch  main (the local branch of that name)
+  dev          node {bin}/serve.mjs --port {port} (no package.json, so the static server in .crew/bin serves the project folder)
+  check        none (no build, lint or test script, so a check that always passes)
+  pages        home at 1440x900 and home-phone at 390x844, both "/"
+playwright-core: not in the project, installing it into .crew/ (npm install --prefix .crew --no-audit --no-fund playwright-core)
+
+added 1 package in 234ms
+Next:
+  1. node .crew/bin/haunt.mjs doctor
+  2. write a brief in .crew/briefs/<name>.md (from .crew/skills/brief-writing/template.md, or ask Dracula)
+  3. node .crew/bin/line.mjs <name> --rounds 0 (a rehearsal: no agents, no credits), then without --rounds 0

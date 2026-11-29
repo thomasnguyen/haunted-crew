@@ -1,0 +1,13 @@
+diff --git a/src/pages/index.astro b/src/pages/index.astro
+index a5dbbe0..028cf58 100644
+--- a/src/pages/index.astro
++++ b/src/pages/index.astro
+@@ -11,6 +11,7 @@
+ 		<title>Astro</title>
+ 	</head>
+ 	<body>
+-		<h1>Astro</h1>
++		<h1>Hollow Hill Haunt</h1>
++		<p style="color:#8a3b2e;font:600 1.1rem system-ui">Doors open at dusk. Bring a lantern.</p>
+ 	</body>
+ </html>

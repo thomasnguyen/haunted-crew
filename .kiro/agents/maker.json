@@ -6,7 +6,7 @@
   "resources": ["file://.kiro/steering/**/*.md"],
   "permissions": {
     "rules": [
-      { "capability": "fs_write", "match": ["/Users/**", "/private/var/**", "/etc/**", "/opt/**", "/Applications/**", "~/**"], "exclude": ["**/partysim-crew/**"], "effect": "deny" },
+      { "capability": "fs_write", "match": ["/Users/**", "/private/var/**", "/etc/**", "/opt/**", "/Applications/**", "~/**"], "exclude": ["**/partysim-crew/**", "**/haunted-crew/**"], "effect": "deny" },
       { "capability": "shell", "match": ["git push*", "*git push*", "gh *", "*kirocrew config*", "*kirocrew app*", "rm -rf /*", "rm -rf ~*", "npm install -g*", "*git reset --hard*"], "effect": "deny" }
     ]
   }
